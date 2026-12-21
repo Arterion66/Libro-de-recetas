@@ -1,0 +1,267 @@
+/* One fixed open-book reader. Sections replace the spread instead of extending the document. */
+body{min-height:100dvh;overflow:hidden}
+.app-shell{height:100dvh;max-width:none;padding:12px clamp(36px,3vw,54px) 38px;display:grid;place-items:center}
+#main {
+  --leaf-inset: clamp(27px, 3.4cqw, 60px);
+  position: relative;
+  width: min(100%, 1800px, 185dvh);
+  height: 100%;
+  min-height: 0;
+  margin-inline: auto;
+  touch-action: pan-y;
+  container-type: size;
+}
+.view{position:absolute;inset:0;display:none!important;height:100%;min-height:0;margin:0!important;overflow:hidden}
+.view.active{display:block!important}
+.view>.intro-line,.view>.kicker,.view>h1{display:none}
+.view.paper-spread>.folio-heading {
+  display: block;
+  font: normal 38px/.99 var(--serif);
+  letter-spacing: -1.6px;
+  margin: 0 0 3px;
+}
+.view.paper-spread .herb-entry {
+  --herb-icon-size: clamp(36px, 4cqw, 50px);
+  grid-template-columns: 2ch var(--herb-icon-size) minmax(0, 1fr);
+  gap: clamp(8px, 1.4cqw, 17px);
+  padding: clamp(8px, 1.5cqh, 14px) 0;
+  overflow-wrap: anywhere;
+}
+.view.paper-spread .herb-icon {
+  width: var(--herb-icon-size);
+  height: var(--herb-icon-size);
+}
+.view.paper-spread .herb-entry h2{font-size:20px;margin:3px 0}
+.view.paper-spread .herb-entry p{font-size:14px;line-height:1.45;margin:3px 0}
+.view.paper-spread :is(.herb-entry,.alchemy-entry) small{font-size:10px;letter-spacing:.8px}
+.index-book{width:100%;height:100%;min-height:0;margin:0;box-shadow:0 24px 55px #08060499,0 0 0 8px #24170f,0 0 0 9px #806438}
+.index-page{padding-top:38px;padding-inline:var(--leaf-inset)}
+.frontispiece-bottom{inset-inline:var(--leaf-inset)}
+.index-contents{overflow:hidden}
+.view.paper-spread{width:100%;height:100%;min-height:0;margin:0;padding:34px var(--leaf-inset) 48px;box-shadow:0 24px 55px #08060499,0 0 0 8px #24170f,0 0 0 9px #806438}
+.view.paper-spread:before{display:block}
+.view.paper-spread>.view-heading{padding:10px 1.5% 13px}
+.view.paper-spread :is(.ingredient-encyclopedia, .alchemy-list) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* The gutter holds the inner margin of each leaf. */
+  column-gap: calc(2 * var(--leaf-inset));
+  margin: 12px 0 0;
+  padding: 0;
+  max-width: none;
+}
+.view.paper-spread.library-view{padding:0}
+.library-layout{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  height:100%;
+}
+.library-leaf{
+  min-width:0;
+  padding:clamp(16px,5cqh,48px) var(--leaf-inset);
+}
+.library-view .view-heading{padding:0 0 12px}
+.library-view .view-heading h1{font-size:clamp(30px,7cqh,62px)}
+.library-leaf .review-note{margin:0 0 18px}
+.view.library-view .library-tools{width:100%;max-width:none;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px;margin:0 0 8px}
+.view.paper-spread .library-entry{padding-top:10px;padding-bottom:10px}
+.recipe-toolbar{height:42px;padding:0 8px;display:flex;align-items:center;gap:14px}
+.open-book{width:100%;max-width:none;height:100%;min-height:0;margin:0;box-shadow:0 24px 55px #08060499,0 0 0 8px #24170f,0 0 0 9px #806438}
+.book-page{min-height:0;padding-top:24px}
+.recipe-image-wrap{height:clamp(150px,22vh,280px)}
+.right-page .inventory-list{max-height:calc(100% - 190px);overflow:visible}
+.inventory-detail.is-empty{display:none}
+.right-page.showing-detail .inventory-list{max-height:calc(100% - 260px)}
+@media(max-width:1050px){.index-kicker{margin-top:18px;margin-bottom:6px}.index-intro{margin:6px 0 11px}.toc-list{gap:4px}.toc-chapter-heading{padding-bottom:3px;margin-bottom:0}.toc-entry{min-height:36px}}
+@media(max-width:760px){
+ .index-book{grid-template-columns:1fr;position:relative;overflow:hidden}
+ .index-page{position:absolute;inset:0;min-height:0;padding:25px var(--leaf-inset) 45px}
+ .index-frontispiece{display:none}.index-contents{overflow:auto;border:0}
+ .frontispiece-art{height:115px}.index-contents h2{font-size:32px}.toc-list{grid-template-columns:1fr;gap:5px}
+ .view.paper-spread:before{display:none}
+ .view.paper-spread .library-tools{flex-direction:column;align-items:stretch}
+ .open-book{height:100%;display:block;overflow:auto;scrollbar-width:thin;scrollbar-color:#ad9366 transparent}
+ .book-page{height:auto;min-height:0;padding:22px 24px 42px}
+ .right-page{border-top:5px double #957a4b}
+ .recipe-toolbar{position:absolute;z-index:2;left:0;right:0;top:0;height:38px;padding:0 10px;background:#e6d6b3}
+ .open-book{height:calc(100% - 38px);margin-top:38px}
+ .view[data-page="recipe"] .open-book .right-page,.view[data-page="recipe-inventory"] .open-book .left-page{display:none}
+ .recipe-image-wrap{height:clamp(150px,25vh,220px)}
+ .right-page .inventory-list{max-height:none;overflow:visible}
+ .reader-folio{bottom:-26px;right:0;font-size:8px}
+}
+@media(max-width:1050px){.toc-list{grid-template-columns:1fr}}
+/* Every view uses the same fixed book frame. The recipe controls sit in its top margin. */
+.recipe-toolbar{position:absolute;z-index:4;top:3px;inset-inline:var(--leaf-inset);height:30px;padding-inline:0;gap:14px}
+.open-book{height:100%;max-width:none;margin:0}
+.book-page{padding-top:43px;padding-inline:var(--leaf-inset)}
+.view.paper-spread .library-tools .filter-label{justify-content:space-between}
+.view.paper-spread .library-tools .filter-label select{width:68%;min-width:0}
+.view.paper-spread .library-tools .search-box input{min-width:0}
+.view.paper-spread .library-entry{padding-top:8px;padding-bottom:8px}
+.library-view .library-emblem{width:100%;max-width:38px;aspect-ratio:1;height:auto}
+.view.paper-spread,.index-book,.open-book{box-sizing:border-box}
+.book-tabs {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 9px);
+  right: auto;
+  left: 0;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.book-tabs .book-tab {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  min-height: 23px;
+  padding: 3px 8px;
+  writing-mode: horizontal-tb;
+}
+
+.book-tabs .book-tab b { writing-mode: horizontal-tb; }
+
+.view.paper-spread.method-view {
+  padding: 0;
+}
+
+.method-view .method-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.method-view .method-leaf {
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(17px, 5cqh, 48px) var(--leaf-inset);
+  overflow-wrap: anywhere;
+}
+
+.method-view .method-head {
+  gap: 12px;
+  align-items: baseline;
+}
+
+.method-view .method-head h2 { font-size: clamp(23px, 3.8cqh, 38px); }
+.method-view .method-count { white-space: nowrap; }
+.method-view .steps-list { padding: 0; }
+.method-view .method-step {
+  grid-template-columns: 25px minmax(0, 1fr) 28px;
+  gap: clamp(8px, 1.6vw, 22px);
+  padding: clamp(8px, 2cqh, 20px) 0;
+}
+.method-view .method-step p { font-size: clamp(14px, 2.15cqh, 18px); line-height: 1.45; }
+.method-view .step-number { white-space: nowrap; }
+.method-view .method-companion { color: #604a2d; }
+.method-companion h3 { font: normal 25px var(--serif); margin: 14px 0 8px; }
+.method-companion p { font: 16px/1.5 var(--serif); margin: 0 0 15px; }
+.method-companion ul { list-style: none; padding: 0; margin: 18px 0; font: 14px/1.7 var(--serif); }
+.method-companion .source-note { font: 11px/1.55 var(--mono); }
+
+@media (max-width: 760px) {
+  .method-view .method-section { grid-template-columns: minmax(0, 1fr); }
+  .method-view .method-companion { display: none; }
+  .library-layout { display: block; padding: 18px var(--leaf-inset); }
+  .library-leaf { padding: 0; }
+  .library-leaf .review-note { display: none; }
+  .library-view .view-heading { padding-bottom: 8px; }
+  .view.library-view .library-tools { gap: 4px; padding: 5px 8px; margin-bottom: 4px; }
+}
+
+@media (min-width: 761px) and (max-height: 580px) {
+  .library-view .library-title > span,
+  .paper-spread.library-view .library-facts { display: none; }
+}
+
+@media print {
+  body { overflow: visible; }
+  .app-shell { display: block; height: auto; padding: 0; }
+  #main { width: 100%; height: auto; container-type: normal; }
+  .view { position: static; height: auto; overflow: visible; }
+  .open-book, .book-page { height: auto; }
+  .book-page { padding-inline: 10mm; }
+}
+
+@media(max-width:760px){
+ body{overflow:hidden}
+ .app-shell{height:100dvh;min-height:0;padding:8px 8px 42px}
+ #main{--leaf-inset:clamp(16px,5cqw,24px);width:min(100%,600px);height:100%;min-height:0}
+ .book-tabs{top:calc(100% + 8px);gap:4px}
+ .reader-folio{bottom:-26px;right:0;font-size:8px}
+ .index-book,.view.paper-spread,.open-book{height:100%;min-height:0}
+ .index-contents{overflow:hidden}
+ .index-contents{padding:18px var(--leaf-inset) 30px}
+ .index-kicker{margin:8px 0 3px;font-size:8px}
+ .index-contents h2{font-size:26px;line-height:1.1}
+ .index-intro{font-size:10px;line-height:1.25;margin:5px 0 8px}
+ .toc-list{grid-template-columns:1fr 1fr;gap:4px 8px}
+ .toc-chapter-heading{gap:4px;padding-bottom:3px;margin-bottom:2px;align-items:flex-start;flex-direction:column}
+ .toc-chapter-heading span{font-size:8px}
+ .toc-chapter-heading b{font-size:11px;line-height:1.1}
+ .toc-entry{grid-template-columns:21px minmax(0,1fr) 16px;gap:4px;min-height:31px;padding:2px}
+ .toc-entry .toc-arrow{display:none}
+ .toc-icon{width:20px;height:20px;font-size:11px}
+ .toc-title{gap:1px}
+ .toc-title b{font-size:10px}
+ .toc-title small{font-size:8px}
+ .index-endmark{margin:7px auto 0;font-size:6px}
+ .view.paper-spread{padding:17px var(--leaf-inset) 29px}
+ .view.paper-spread{background:linear-gradient(90deg,#c7b28a 0,#eaddbe 4%,#e9dcbf 96%,#c6af84 100%)}
+ .view.paper-spread:before{display:none}
+ .view.paper-spread>.view-heading{padding:7px 1% 8px}
+ .view.paper-spread>.view-heading h1,.view.paper-spread>.folio-heading{font-size:34px}
+ .view.paper-spread :is(.ingredient-encyclopedia,.alchemy-list){grid-template-columns:minmax(0,1fr);column-gap:0;margin-top:8px}
+ .view.paper-spread .library-tools{width:100%;max-width:none;display:grid;grid-template-columns:1fr;gap:5px;padding:6px 8px;margin-bottom:5px}
+ .view.paper-spread .library-tools .search-box input{padding:5px 0}
+ .view.paper-spread .filter-label{justify-content:space-between}
+ .view.paper-spread .filter-label select{width:auto;min-width:0;padding:5px}
+ .view.paper-spread .library-entry{padding:6px 4px;gap:7px}
+ .view.paper-spread .library-entry{min-height:44px;padding:5px 4px}
+ .view.paper-spread .library-emblem{width:32px;height:32px}
+ .view.paper-spread .library-title small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:7px}
+ .view.paper-spread .library-title b{font-size:14px}
+ .view.paper-spread .library-title>span{display:none}
+ .view.paper-spread .library-facts{display:none}
+ .view.paper-spread .herb-entry{padding:7px 0}
+ .view.paper-spread .herb-icon{font-size:20px}
+ .view.paper-spread .herb-entry h2{font-size:17px}
+ .view.paper-spread .herb-entry p{font-size:12px;line-height:1.35;margin:2px 0}
+ .view.paper-spread .alchemy-entry{padding:10px 0;gap:9px}
+ .view.paper-spread .alchemy-entry>span{width:38px;height:38px;font-size:20px}
+ .recipe-toolbar{top:3px;height:29px;gap:7px}
+ .recipe-toolbar .review-note{font-size:6px}
+ .recipe-toolbar .text-link,.recipe-toolbar .print-button{font-size:8px;padding:4px}
+ .recipe-toolbar .review-note,.recipe-toolbar .print-button{display:none}
+ .open-book{display:block;overflow:hidden}
+ .book-page{height:100%;min-height:0;padding:38px var(--leaf-inset) 32px;overflow:hidden}
+ .right-page{border-top:0}
+ .recipe-image-wrap{height:clamp(90px,16dvh,130px)}
+ .left-page h1{font-size:clamp(28px,8vw,36px);margin-bottom:6px}
+ .recipe-origin{margin:8px 0 4px;font-size:8px}
+ .recipe-story,.recipe-description{font-size:11px;line-height:1.35;margin:6px 0}
+ .recipe-stats{padding:7px 0;gap:3px}
+ .recipe-stats small{font-size:6px}
+ .recipe-stats b{font-size:10px}
+ .rpg-reward{padding-top:6px}
+ .rpg-reward>span{font-size:19px}
+ .rpg-reward small{font-size:6px}
+ .rpg-reward b{font-size:10px}
+ .servings-control{margin:8px 0}
+ .inventory-heading h2{font-size:20px}
+ .ingredient-row{grid-template-columns:30px 1fr auto 12px;gap:6px;padding:4px 2px}
+ .pixel-icon{width:26px;height:26px;font-size:15px}
+ .item-name b{font-size:12px}
+ .item-name small{font-size:8px}
+ .item-amount{font-size:9px}
+ .inventory-detail{min-height:46px;padding:6px}
+ .utensil-block{margin-top:8px}
+ .utensil-block h3{font-size:14px;margin-bottom:4px}
+ .utensil-block span{font-size:9px}
+}

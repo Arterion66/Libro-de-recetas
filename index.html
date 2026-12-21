@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17110d">
+  <meta name="description" content="Codex Gastronomicus, un grimorio personal de cocina y descubrimiento.">
+  <title>Codex Gastronomicus — Grimorio culinario</title>
+  <link rel="icon" href="assets/images/sigil.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/pages/grimoire.css">
+  <link rel="stylesheet" href="css/pages/index.css">
+  <link rel="stylesheet" href="css/pages/reader.css">
+  <link rel="stylesheet" href="css/pages/page-turn.css">
+  <link rel="stylesheet" href="css/pages/covers.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al grimorio</a>
+  <div class="app-shell">
+    <main id="main" tabindex="-1" data-cover="front">
+      <section class="view cover-view front-cover active" id="view-cover" aria-labelledby="cover-title">
+        <div class="cover-board">
+          <div class="cover-inlay">
+            <p class="cover-volume">Libro primero</p>
+            <img class="cover-seal" src="assets/images/sigil.svg" width="100" height="100" alt="">
+            <h1 class="cover-title" id="cover-title">Codex <em>Gastronomicus</em></h1>
+            <p class="cover-caption">Recetario de casa</p>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-home" aria-labelledby="page-title">
+        <div class="intro-line"><span class="eyebrow">ARCHIVO DE COCINA · VOL. I</span><span class="rule"></span><span class="folio">ÍNDICE GENERAL</span></div>
+        <article class="index-book" aria-label="Índice del Codex Gastronomicus">
+          <section class="index-page index-frontispiece">
+            <div class="index-page-running"><span>LIBRO PRIMERO</span><span>✦</span></div>
+            <div class="frontispiece-art" aria-hidden="true"><span class="frontispiece-ring">✦</span><i></i><b>CG</b><i></i></div>
+            <p class="frontispiece-kicker">UN RECETARIO DE CASA</p>
+            <h1 id="page-title">Codex<br><em>Gastronomicus</em></h1>
+            <p class="frontispiece-copy">Un libro vivo de platos, pruebas y pequeñas expediciones alrededor del fuego.</p>
+            <div class="frontispiece-bottom"><span>ABIERTO PARA CONSULTA</span><span>EDICIÓN LOCAL · I</span></div>
+            <span class="index-page-number">— i —</span>
+          </section>
+          <section class="index-page index-contents">
+            <div class="index-page-running"><span>CONTENIDO DEL VOLUMEN</span><span class="index-controls"><button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="false"><span class="mode-orb"></span><span id="mode-label">Modo grimorio</span></button><span>FOLIO 001</span></span></div>
+            <p class="index-kicker">EL ÍNDICE</p>
+            <h2 id="index-title">Capítulos &amp; <em>hallazgos</em></h2>
+            <p class="index-intro">Elige una entrada. La página se abrirá en el capítulo correspondiente.</p>
+            <div class="toc-list" id="toc-list"></div>
+            <div class="index-endmark"><span></span> FIN DEL ÍNDICE <span></span></div>
+            <span class="index-page-number">— ii —</span>
+          </section>
+        </article>
+        <footer class="home-footer"><span>✦ &nbsp; SELECCIONA UNA ENTRADA PARA ABRIR EL LIBRO</span><span>LAS MUESTRAS ESTÁN PENDIENTES DE REVISIÓN</span></footer>
+      </section>
+      <section class="view paper-spread library-view" id="view-library" aria-labelledby="library-title">
+        <div class="library-layout" id="library-list">
+          <div class="library-leaf">
+            <div class="view-heading">
+              <div><p class="kicker">CAPÍTULOS Y HALLAZGOS</p><h1 id="library-title">El <em>recetario</em></h1></div>
+            </div>
+            <div class="library-tools">
+              <label class="search-box"><span aria-hidden="true">⌕</span><input id="recipe-search" type="search" placeholder="Buscar receta o ingrediente…" aria-label="Buscar receta o ingrediente"></label>
+              <label class="filter-label">CAPÍTULO <select id="category-filter" aria-label="Filtrar por capítulo"><option value="all">Todos los capítulos</option></select></label>
+            </div>
+            <div class="library-results" data-results="first"></div>
+            <p class="empty-state" id="empty-state" hidden>No hay entradas que coincidan. Prueba otra búsqueda o capítulo.</p>
+          </div>
+          <div class="library-leaf">
+            <p class="review-note"><i></i> RECETAS Y MUESTRAS</p>
+            <div class="library-results" data-results="second"></div>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-recipe" aria-labelledby="recipe-title"></section>
+      <section class="view paper-spread method-view" id="view-recipe-steps" aria-labelledby="steps-title"></section>
+      <section class="view paper-spread ingredient-view" id="view-ingredients"><div class="intro-line"><span class="eyebrow">HERBARIO &amp; MATERIA</span><span class="rule"></span><span class="folio">FOLIO 003</span></div><p class="kicker">CATÁLOGO DE INGREDIENTES</p><h1 class="folio-heading">El <em>herbario</em></h1><div id="ingredient-list" class="ingredient-encyclopedia"></div></section>
+      <section class="view paper-spread alchemy-view" id="view-laboratory"><div class="intro-line"><span class="eyebrow">PREPARACIONES REUTILIZABLES</span><span class="rule"></span><span class="folio">FOLIO 004</span></div><p class="kicker">CALDOS, SALSAS Y TRANSFORMACIONES</p><h1 class="folio-heading">Laboratorio de <em>alquimia</em></h1><div id="alchemy-list" class="alchemy-list"></div></section>
+      <section class="view cover-view back-cover" id="view-back-cover" aria-labelledby="back-cover-title">
+        <div class="cover-board">
+          <div class="cover-inlay">
+            <img class="cover-seal" src="assets/images/sigil.svg" width="100" height="100" alt="">
+            <h1 class="cover-title" id="back-cover-title">Fin del primer libro</h1>
+          </div>
+        </div>
+      </section>
+      <div class="page-turn" id="page-turn" aria-hidden="true" inert hidden></div>
+      <nav class="book-tabs" aria-label="Marcadores del grimorio">
+        <a href="#home" data-nav="home" class="book-tab active" aria-label="Índice del grimorio" title="Índice"><span>✦</span><b>Índice</b></a>
+        <a href="#library" data-nav="library" class="book-tab" aria-label="Recetario" title="Recetario"><span>♨</span><b>Recetario</b></a>
+        <a href="#ingredients" data-nav="ingredients" class="book-tab" aria-label="Herbario de ingredientes" title="Herbario"><span>❧</span><b>Herbario</b></a>
+        <a href="#laboratory" data-nav="laboratory" class="book-tab" aria-label="Laboratorio de alquimia" title="Alquimia"><span>⚗</span><b>Alquimia</b></a>
+      </nav>
+      <button class="reader-edge reader-edge-prev" id="reader-prev" type="button" aria-label="Pasar a las páginas anteriores" disabled>‹</button>
+      <button class="reader-edge reader-edge-next" id="reader-next" type="button" aria-label="Abrir el índice">›</button>
+      <output class="reader-folio" id="reader-folio" aria-live="polite"></output>
+    </main>
+    <aside class="side-note" aria-hidden="true"><span>AD ASTRA PER ASPERA</span><i></i><span>✦</span></aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>

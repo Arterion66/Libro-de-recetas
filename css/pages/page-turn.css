@@ -1,0 +1,104 @@
+.reader-folio {
+  position: absolute;
+  right: 0;
+  bottom: -19px;
+  color: #b89a5f;
+  font: 9px var(--mono);
+  letter-spacing: 1.3px;
+}
+
+.reader-edge {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  width: 30px;
+  height: 48px;
+  transform: translateY(-50%);
+  border: 0;
+  background: #241a12;
+  border-radius: 4px;
+  color: #ebd5a4;
+  font: 26px/1 var(--serif);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity .16s ease;
+}
+
+.reader-edge-prev { right: calc(100% + 6px); }
+.reader-edge-next { left: calc(100% + 6px); }
+.reader-edge:enabled:is(:hover, :focus-visible) { opacity: 1; }
+#main[data-edge="prev"] .reader-edge-prev:enabled,
+#main[data-edge="next"] .reader-edge-next:enabled { opacity: 1; }
+.reader-edge:disabled { pointer-events: none; }
+.side-note { display: none; }
+
+.page-turn {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: clip;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.page-turn .recipe-toolbar { visibility: hidden; }
+#main.is-turning > .view { visibility: hidden; }
+
+#main.is-dragging { user-select: none; }
+
+.turn-scene,
+.turn-reveal,
+.turn-front,
+.turn-reverse,
+.turn-reverse-content,
+.turn-shadow {
+  position: absolute;
+  inset: 0;
+}
+
+.turn-reverse { background: #e9dcbf; }
+.turn-reverse.has-cover { background: #3c231a; }
+.turn-reverse-content { transform-origin: 0 0; }
+.turn-reverse-content.is-single { opacity: .14; }
+.turn-light {
+  position: absolute;
+  top: -350%;
+  left: 0;
+  height: 700%;
+  width: 84px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #39251255, #39251200 85%);
+}
+
+.turn-reverse .turn-light {
+  left: -84px;
+  background: linear-gradient(90deg, transparent, #fff5d54d 58%, #76552d55);
+}
+
+@media (max-width: 760px) {
+  .reader-edge {
+    top: calc(100% + 8px);
+    width: 24px;
+    height: 25px;
+    transform: none;
+  }
+  .reader-edge-prev { left: auto; right: 28px; }
+  .reader-edge-next { left: auto; right: 0; }
+  .reader-folio { bottom: -24px; right: 58px; }
+  .book-tabs { left: 0; }
+  .book-tabs .book-tab {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 5px 7px;
+  }
+  .book-tabs .book-tab b { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-turn { display: none; }
+  .reader-edge { transition: none; }
+}
+
+@media print {
+  .page-turn, .reader-edge, .reader-folio, .book-tabs { display: none; }
+}
