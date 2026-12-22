@@ -1,24 +1,39 @@
 import { loadCatalog } from './core/catalog.js';
+import { loadIngredientChecklist } from './core/ingredient-checklist.js';
 import { createRouter } from './core/router.js';
 import { createPageTurn } from './core/page-turn.js';
 import { byId } from './core/dom.js';
-import { renderLibrary, renderIndex, renderRecipe, renderRecipeSteps, renderIngredients, renderAlchemy } from './features/grimoire.js';
+import { renderLibrary, renderIndex, renderIngredients, renderAlchemy } from './features/grimoire.js';
+import { recipeFolios, renderRecipeFolio } from './features/recipe.js';
+import { createRecipePrinter } from './features/recipe-print.js';
 
-const catalog = await loadCatalog();
+const [catalog, checklist] = await Promise.all([loadCatalog(), loadIngredientChecklist()]);
 const main = byId('main');
 const previous = byId('reader-prev');
 const next = byId('reader-next');
 const mobile = matchMedia('(max-width: 760px)');
+const printMedia = matchMedia('print');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const turn = createPageTurn(byId('page-turn'));
 const completed = new Map(catalog.recipes.map(recipe => [recipe.id, new Set()]));
 const servingsByRecipe = new Map();
 let folios = [];
 let current;
+let currentRecipeId;
 let gesture;
 let pendingTurn;
 let indexJump;
 let dragClick = false;
+
+const printRecipe = createRecipePrinter(catalog, () => {
+  const recipe = catalog.recipes.find(item => item.id === currentRecipeId);
+  if (!recipe) return null;
+  return {
+    recipe,
+    servings: servingsByRecipe.get(recipe.id) ?? recipe.servings,
+    checked: checklist.forRecipe(recipe.id)
+  };
+});
 
 const filter = byId('category-filter');
 catalog.categories.forEach(category => filter.add(new Option(category.name, category.id)));
@@ -41,29 +56,7 @@ document.querySelector('.skip-link').addEventListener('click', event => {
 });
 
 function viewFor(folio) {
-  return byId(`view-${folio.view === 'recipe-inventory' ? 'recipe' : folio.view}`);
-}
-
-function stepPages(recipe, measurement) {
-  const indices = recipe.steps.map((_, index) => index);
-  renderRecipeSteps(recipe, measurement, indices, 2);
-  const leaf = measurement.querySelector('.method-leaf');
-  const list = measurement.querySelector('.steps-list');
-  const padding = parseFloat(getComputedStyle(leaf).paddingBottom);
-  const available = leaf.getBoundingClientRect().bottom - list.getBoundingClientRect().top - padding;
-  const pages = [[]];
-  let used = 0;
-  [...list.children].forEach((step, index) => {
-    const height = step.getBoundingClientRect().height;
-    const newPhase = index > 0 && recipe.steps[index].phase !== recipe.steps[index - 1].phase;
-    if (used && (newPhase || used + height > available)) {
-      pages.push([]);
-      used = 0;
-    }
-    pages.at(-1).push(index);
-    used += height;
-  });
-  return pages;
+  return byId(`view-${folio.id ? 'recipe' : folio.view}`);
 }
 
 function herbariumFolios() {
@@ -103,27 +96,16 @@ function herbariumFolios() {
 
 function buildFolios() {
   const measurement = document.createElement('section');
-  measurement.className = 'view paper-spread method-view active';
+  measurement.className = 'view recipe-view active';
   measurement.style.visibility = 'hidden';
+  measurement.innerHTML = '<div class="open-book"><section class="book-page left-page"><div class="recipe-leaf-content"></div></section></div>';
   main.append(measurement);
   const pages = [
     { view: 'cover', hash: '#cover', cover: 'front' },
     { view: 'home', hash: '#home' },
     { view: 'library', hash: '#library' }
   ];
-  for (const recipe of catalog.recipes) {
-    const id = recipe.id;
-    const hash = `#recipe/${id}`;
-    pages.push({ view: 'recipe', id, hash });
-    const inventoryPages = Math.max(1, Math.ceil(recipe.ingredients.length / 6));
-    for (let page = mobile.matches ? 1 : 2; page <= inventoryPages; page++) {
-      pages.push({ view: 'recipe-inventory', id, page, hash: `${hash}/inventory/${page}` });
-    }
-    stepPages(recipe, measurement).forEach((steps, index) => {
-      const page = index + 1;
-      pages.push({ view: 'recipe-steps', id, page, steps, hash: `${hash}/steps${page > 1 ? `/${page}` : ''}` });
-    });
-  }
+  pages.push(...recipeFolios(catalog, measurement, mobile.matches));
   measurement.remove();
   pages.push(...herbariumFolios());
   pages.push({ view: 'laboratory', hash: '#laboratory' });
@@ -132,16 +114,15 @@ function buildFolios() {
 }
 
 function folioFor(route) {
-  const candidates = folios.filter(folio => folio.view === route.view && folio.id === route.id);
-  if (candidates.length) {
-    if (route.view === 'recipe-inventory' && route.page === 1 && !mobile.matches) {
-      return folios.find(folio => folio.view === 'recipe' && folio.id === route.id);
-    }
-    return candidates.find(folio => folio.page === route.page) || candidates.at(-1);
+  if (route.id) {
+    const recipe = folios.filter(folio => folio.routes?.some(entry => entry.id === route.id));
+    const matches = entry => entry.id === route.id && entry.view === route.view;
+    const matching = recipe.filter(folio => folio.routes.some(matches));
+    return matching.find(folio => folio.routes.some(entry => matches(entry) && entry.page === route.page))
+      || matching.at(-1) || recipe[0] || folios.find(folio => folio.view === 'library');
   }
-  if (!route.id) return folios[0];
-  return folios.find(folio => folio.view === 'recipe' && folio.id === route.id)
-    || folios.find(folio => folio.view === 'library');
+  const candidates = folios.filter(folio => folio.view === route.view);
+  return candidates.find(folio => folio.page === route.page) || candidates.at(-1) || folios[0];
 }
 
 function fillView(folio, view) {
@@ -149,16 +130,18 @@ function fillView(folio, view) {
   if (folio.view === 'ingredients') {
     renderIngredients(catalog.ingredients.slice(folio.start, folio.end), folio.start, view);
   }
-  if (folio.view === 'recipe' || folio.view === 'recipe-inventory') {
-    renderRecipe(catalog, folio.id, folio.view, folio.page, view, servingsByRecipe);
-  }
-  if (folio.view === 'recipe-steps') {
-    const recipe = catalog.recipes.find(item => item.id === folio.id);
-    renderRecipeSteps(recipe, view, folio.steps, folio.page, completed.get(folio.id));
+  if (folio.id) {
+    renderRecipeFolio(catalog, folio, view, {
+      servingsByRecipe,
+      completed,
+      checklist,
+      print: printRecipe,
+      singleLeaf: mobile.matches
+    });
   }
 }
 
-function show(folio) {
+function show(folio, recipeId = folio.id) {
   const view = viewFor(folio);
   const old = main.querySelector(':scope > .view.active');
   if (old?.contains(document.activeElement)) main.focus({ preventScroll: true });
@@ -174,6 +157,7 @@ function show(folio) {
     else link.removeAttribute('aria-current');
   });
   current = folio;
+  currentRecipeId = recipeId;
   const index = folios.indexOf(folio);
   previous.disabled = index <= 0;
   next.disabled = index >= folios.length - 1;
@@ -224,9 +208,13 @@ function stopIndexJump() {
 
 function completeIndexJump() {
   const destination = stopIndexJump();
-  show(destination);
+  const recipeId = recipeOnFolio(destination, router.resolve());
+  show(destination, recipeId);
   if (document.activeElement === main) {
-    const title = byId(destination.view === 'home' ? 'index-title' : 'recipe-title');
+    const leaf = [...viewFor(destination).querySelectorAll('[data-recipe-leaf]')]
+      .find(page => page.dataset.recipeLeaf === recipeId);
+    const title = destination.view === 'home' ? byId('index-title')
+      : leaf?.querySelector('h1, h2') ?? byId('recipe-title');
     title.tabIndex = -1;
     title.focus({ preventScroll: true });
   }
@@ -256,14 +244,18 @@ function playIndexJump(destination, direction) {
   flip(first, snapshot(current));
 }
 
-function follow(folio) {
-  if (location.hash === folio.hash) {
+function follow(folio, hash = folio.hash) {
+  if (location.hash === hash) {
     pendingTurn = null;
     turn.clear();
-    show(folio);
+    show(folio, recipeOnFolio(folio, router.resolve()));
   } else {
-    location.hash = folio.hash;
+    location.hash = hash;
   }
+}
+
+function recipeOnFolio(folio, route) {
+  return folio.routes?.some(entry => entry.id === route.id) ? route.id : folio.id;
 }
 
 function navigate(delta, top = false) {
@@ -281,12 +273,14 @@ function navigate(delta, top = false) {
 const router = createRouter({
   onRoute(route) {
     const destination = folioFor(route);
+    const recipeId = recipeOnFolio(destination, route);
     const requested = pendingTurn;
     pendingTurn = null;
     if (indexJump) stopIndexJump();
     if (!current || current === destination || reducedMotion.matches) {
       turn.clear();
-      if (current !== destination) show(destination);
+      if (current !== destination) show(destination, recipeId);
+      else currentRecipeId = recipeId;
       return;
     }
     const direction = Math.sign(folios.indexOf(destination) - folios.indexOf(current));
@@ -298,7 +292,7 @@ const router = createRouter({
       beginTurn(destination, direction, requested?.top);
     }
     // Keep the new history entry and folio in sync even if a second turn starts.
-    show(destination);
+    show(destination, recipeId);
     turn.finish(true);
   }
 });
@@ -307,16 +301,19 @@ folios = buildFolios();
 router.start();
 
 function resize() {
+  if (printMedia.matches || document.body.classList.contains('printing-recipe') || !main.clientWidth) return;
   gesture = null;
   main.classList.remove('is-dragging');
   pendingTurn = null;
-  const route = stopIndexJump() || current;
+  stopIndexJump();
+  const route = router.resolve();
   folios = buildFolios();
-  show(folioFor(route));
+  const destination = folioFor(route);
+  show(destination, recipeOnFolio(destination, route));
 }
 
 const observer = new ResizeObserver(() => {
-  if (!current) return;
+  if (!current || printMedia.matches || !main.clientWidth) return;
   const size = `${main.clientWidth}×${main.clientHeight}`;
   if (size === observedSize) return;
   observedSize = size;
@@ -333,7 +330,7 @@ reducedMotion.addEventListener('change', () => {
 
 previous.addEventListener('click', () => navigate(-1));
 next.addEventListener('click', () => navigate(1));
-const interactive = 'a, button, input, select, textarea, [contenteditable="true"]';
+const interactive = 'a, button, input, label, summary, select, textarea, dialog[open], [contenteditable="true"]';
 
 function readerBounds() {
   const board = current?.cover && viewFor(current).querySelector('.cover-board');
@@ -355,11 +352,11 @@ main.addEventListener('click', event => {
     : current?.id && event.target.closest('a[href="#home"]');
   if (indexLink && !event.defaultPrevented &&
       event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-    const destination = folios.find(folio => folio.hash === indexLink.hash);
+    const destination = folios.find(folio => folio.hash === indexLink.hash || folio.routes?.some(route => route.hash === indexLink.hash));
     if (destination) {
       event.preventDefault();
       pendingTurn = { destination, viaIndex: true };
-      follow(destination);
+      follow(destination, indexLink.hash);
     }
     return;
   }
@@ -432,7 +429,7 @@ window.addEventListener('pointerup', release);
 window.addEventListener('pointercancel', event => release(event, true));
 main.addEventListener('pointerleave', () => { main.dataset.edge = ''; });
 document.addEventListener('keydown', event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, select, textarea, [contenteditable="true"]')) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, select, textarea, dialog[open], [contenteditable="true"]')) return;
   const direction = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
   if (!direction) return;
   event.preventDefault();

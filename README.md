@@ -6,7 +6,7 @@ Un grimorio culinario personal, estático y extensible. La primera entrega estab
 
 Sirve la carpeta mediante cualquier servidor HTTP estático. Por ejemplo, con Python instalado se puede ejecutar `python -m http.server 8000` desde la raíz y abrir `http://localhost:8000`. Python solo actúa como servidor de archivos durante desarrollo. No abrir con `file://`.
 
-El grimorio usa un lector de pliego único. Puedes cambiar de folio con las pestañas del canto, los botones de los bordes, o arrastrando horizontalmente sobre el libro. En recetas, el pliego de instrucciones se abre al avanzar. En móvil, ficha e inventario usan páginas sucesivas.
+El grimorio usa un lector de pliego único. Puedes cambiar de folio con las pestañas del canto, los botones de los bordes o arrastrando horizontalmente sobre el libro. Las recetas distribuyen la ficha, los ingredientes y los pasos según el espacio disponible. En móvil se consulta una hoja a la vez.
 
 ## Contenido
 
@@ -20,6 +20,8 @@ El grimorio usa un lector de pliego único. Puedes cambiar de folio con las pest
 
 El Ragù alla bolognese recoge una versión de casa. Las demás entradas son muestras pendientes de revisión.
 
+En **Lo necesario**, marca lo que ya tienes. Las casillas se guardan por receta en este navegador. El menú **Imprimir** permite elegir entre la receta completa y la lista de compra con los ingredientes pendientes. Ambas salidas usan las raciones que hayas seleccionado.
+
 ## Añadir recetas y recursos
 
 Añade una entrada con identificador estable a `data/recipes.json`, respetando el formato documentado en `docs/data-format.md`. Reutiliza IDs de ingredientes o agrega sus registros a `data/ingredients.json`. Los archivos visuales deben permanecer en `assets/` y las referencias deben ser rutas relativas al sitio. Actualiza el catálogo de categorías si corresponde.
@@ -30,4 +32,4 @@ El proyecto incluye `index.html`, `.nojekyll`, rutas relativas y navegación has
 
 ## Alcance actual
 
-Esta entrega cubre el núcleo visual y de consulta de la Fase 1. IndexedDB, editor, importación/exportación, temporizadores, despensa y progreso pertenecen a fases posteriores.
+Esta entrega cubre el núcleo visual y de consulta de la Fase 1. Las marcas de ingredientes se guardan en IndexedDB. El editor, la importación y exportación, los temporizadores, la despensa y el progreso pertenecen a fases posteriores.

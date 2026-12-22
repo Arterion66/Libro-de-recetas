@@ -14,8 +14,10 @@
   <link rel="stylesheet" href="css/pages/grimoire.css">
   <link rel="stylesheet" href="css/pages/index.css">
   <link rel="stylesheet" href="css/pages/reader.css">
+  <link rel="stylesheet" href="css/pages/recipe.css">
   <link rel="stylesheet" href="css/pages/page-turn.css">
   <link rel="stylesheet" href="css/pages/covers.css">
+  <link rel="stylesheet" href="css/print.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -75,8 +77,7 @@
           </div>
         </div>
       </section>
-      <section class="view" id="view-recipe" aria-labelledby="recipe-title"></section>
-      <section class="view paper-spread method-view" id="view-recipe-steps" aria-labelledby="steps-title"></section>
+      <section class="view recipe-view" id="view-recipe" aria-labelledby="recipe-title"></section>
       <section class="view paper-spread ingredient-view" id="view-ingredients"><div class="intro-line"><span class="eyebrow">HERBARIO &amp; MATERIA</span><span class="rule"></span><span class="folio">FOLIO 003</span></div><p class="kicker">CATÁLOGO DE INGREDIENTES</p><h1 class="folio-heading">El <em>herbario</em></h1><div id="ingredient-list" class="ingredient-encyclopedia"></div></section>
       <section class="view paper-spread alchemy-view" id="view-laboratory"><div class="intro-line"><span class="eyebrow">PREPARACIONES REUTILIZABLES</span><span class="rule"></span><span class="folio">FOLIO 004</span></div><p class="kicker">CALDOS, SALSAS Y TRANSFORMACIONES</p><h1 class="folio-heading">Laboratorio de <em>alquimia</em></h1><div id="alchemy-list" class="alchemy-list"></div></section>
       <section class="view cover-view back-cover" id="view-back-cover" aria-labelledby="back-cover-title">
@@ -101,5 +102,6 @@
     <aside class="side-note" aria-hidden="true"><span>AD ASTRA PER ASPERA</span><i></i><span>✦</span></aside>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
+  <div id="print-document" class="print-document"></div>
 </body>
 </html>

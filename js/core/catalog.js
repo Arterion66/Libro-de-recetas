@@ -1,3 +1,5 @@
+export const ingredientFor = (catalog, id) => catalog.ingredients.find(item => item.id === id);
+
 export async function loadCatalog() {
   const [recipeData, ingredientData, categoryData] = await Promise.all([
     fetch('data/recipes.json').then(checkedJson),

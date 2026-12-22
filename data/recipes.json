@@ -1,61 +1,947 @@
-{"schemaVersion":1,"recipes":[
+{
+  "schemaVersion": 1,
+  "recipes": [
   {
     "id": "ragu-alla-bolognese",
     "title": "Ragù alla bolognese",
     "categoryId": "carnes",
     "status": "personal",
-    "origin": "Versión de casa",
-    "description": "Ragù de ternera y cerdo con panceta, vino tinto y tomate, reducido a fuego lento y ligado en la sartén con la pasta.",
-    "story": "La olla permanece al fuego mientras el aroma reúne a quienes pasan cerca de la cocina.",
+    "origin": "Italia · Versión de casa inspirada en Marcella Hazan",
+    "description": "Ragù de ternera y cerdo con panceta, vino blanco y tomate, reducido a fuego lento y ligado en la sartén con pasta.",
+    "story": "Inspirado en Marcella Hazan, este ragù se cocina lentamente con caldo de ternera y tomate y se sirve con la pasta que prefieras.",
     "image": "assets/images/ragu-hero.png",
-    "difficulty": "Laboriosa",
-    "times": { "prep": null, "cook": null, "rest": null },
+    "difficulty": "Intermedia",
+    "times": {
+      "total": 180,
+      "active": 60
+    },
     "servings": 4,
-    "servingsEstimated": true,
     "rating": null,
     "reward": "+30 PX · Guardián del fuego lento",
     "ingredients": [
-      { "ingredientId": "cebolla", "amount": 1, "unit": "unidad", "scaling": "proportional" },
-      { "ingredientId": "zanahoria", "amount": 2, "unit": "unidad", "scaling": "proportional" },
-      { "ingredientId": "panceta", "amount": 150, "unit": "g", "scaling": "proportional" },
-      { "ingredientId": "carne-vacuno", "amount": 500, "unit": "g", "scaling": "proportional" },
-      { "ingredientId": "carne-cerdo", "amount": 250, "unit": "g", "scaling": "proportional" },
-      { "ingredientId": "concentrado-tomate", "amount": 70, "unit": "g", "scaling": "proportional" },
-      { "ingredientId": "leche", "amount": 350, "unit": "ml", "scaling": "proportional" },
-      { "ingredientId": "vino-tinto", "amount": 350, "unit": "ml", "scaling": "proportional" },
-      { "ingredientId": "tomate", "amount": 400, "unit": "ml", "scaling": "proportional" },
-      { "ingredientId": "caldo-cocina", "amount": 500, "unit": "ml", "scaling": "proportional", "note": "De ternera, de pollo o de cocido. En tres tandas." },
-      { "ingredientId": "aceite-oliva", "amount": null, "unit": "", "scaling": "to-taste" },
-      { "ingredientId": "agua", "amount": null, "unit": "", "scaling": "fixed", "note": "Para arrancar la panceta y media lata al añadir el tomate." },
-      { "ingredientId": "sal", "amount": null, "unit": "", "scaling": "to-taste" },
-      { "ingredientId": "pimienta-negra", "amount": null, "unit": "", "scaling": "to-taste" },
-      { "ingredientId": "laurel", "amount": 1, "unit": "hoja", "scaling": "fixed" },
-      { "ingredientId": "pasta", "amount": null, "unit": "", "scaling": "fixed", "note": "Para emplatar. Reserva parte de su agua de cocción." },
-      { "ingredientId": "manteca", "amount": 1, "unit": "nuez", "scaling": "fixed", "note": "Para ligar la pasta en la sartén." }
+      {
+        "ingredientId": "carne-vacuno",
+        "amount": 500,
+        "unit": "g",
+        "group": "Salsa boloñesa",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "carne-cerdo",
+        "amount": 250,
+        "unit": "g",
+        "group": "Salsa boloñesa",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "panceta",
+        "amount": 150,
+        "unit": "g",
+        "group": "Salsa boloñesa",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "cebolla",
+        "amount": 1,
+        "unit": "unidad",
+        "group": "Salsa boloñesa",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "zanahoria",
+        "amount": 2,
+        "unit": "unidades",
+        "group": "Salsa boloñesa",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "apio",
+        "amount": 2,
+        "unit": "tallos",
+        "group": "Salsa boloñesa",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "aceite-oliva",
+        "amount": null,
+        "unit": "",
+        "group": "Salsa boloñesa",
+        "scaling": "to-taste",
+        "note": "Virgen extra"
+      },
+      {
+        "ingredientId": "sal",
+        "amount": null,
+        "unit": "",
+        "group": "Salsa boloñesa",
+        "scaling": "to-taste"
+      },
+      {
+        "ingredientId": "pimienta-negra",
+        "amount": null,
+        "unit": "",
+        "group": "Salsa boloñesa",
+        "scaling": "to-taste"
+      },
+      {
+        "ingredientId": "concentrado-tomate",
+        "amount": 70,
+        "unit": "g",
+        "group": "Salsa boloñesa",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "tomate",
+        "amount": 400,
+        "unit": "ml",
+        "group": "Salsa boloñesa",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "leche",
+        "amount": 350,
+        "unit": "ml",
+        "group": "Salsa boloñesa",
+        "scaling": "proportional",
+        "note": "Entera"
+      },
+      {
+        "ingredientId": "vino-blanco",
+        "amount": 350,
+        "unit": "ml",
+        "group": "Salsa boloñesa",
+        "scaling": "proportional",
+        "note": "Seco"
+      },
+      {
+        "ingredientId": "caldo-cocina",
+        "amount": 500,
+        "unit": "ml",
+        "group": "Salsa boloñesa",
+        "scaling": "proportional",
+        "note": "De ternera, pollo o cocido"
+      },
+      {
+        "ingredientId": "agua",
+        "amount": null,
+        "unit": "",
+        "group": "Salsa boloñesa",
+        "scaling": "fixed",
+        "note": "Un poco para la panceta y una lata llena para la salsa"
+      },
+      {
+        "ingredientId": "laurel",
+        "amount": 1,
+        "unit": "hoja",
+        "group": "Salsa boloñesa",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "mantequilla",
+        "amount": 1,
+        "unit": "nuez",
+        "group": "Salsa boloñesa",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "parmesano",
+        "amount": null,
+        "unit": "",
+        "group": "Salsa boloñesa",
+        "scaling": "fixed",
+        "note": "Rallado, para servir"
+      },
+      {
+        "ingredientId": "pasta",
+        "amount": null,
+        "unit": "",
+        "group": "Salsa boloñesa",
+        "scaling": "fixed",
+        "note": "Para servir. Reserva parte del agua de cocción."
+      }
     ],
-    "utensils": ["Olla de fondo grueso", "Cuchillo", "Tabla", "Cuchara de madera", "Sartén"],
+    "utensils": [
+      "Cacerola",
+      "Cuchillo y tabla",
+      "Espátula",
+      "Sartén",
+      "Olla para la pasta"
+    ],
     "steps": [
-      { "id": "cortar-verduras", "title": "Picar las verduras", "text": "Corta la cebolla y las zanahorias en trozos pequeños." },
-      { "id": "cortar-panceta", "title": "Cortar la panceta", "text": "Corta la panceta en dados." },
-      { "id": "panceta-en-frio", "title": "Arrancar la panceta en frío", "text": "Pon la panceta en la olla fría con aceite de oliva y agua. Enciende el fuego a potencia media." },
-      { "id": "pochar", "title": "Pochar la cebolla y la zanahoria", "text": "Cuando la panceta suelte grasa y tome un tono grisáceo, añade la zanahoria, la cebolla, sal y aceite de oliva. Cocina hasta que las verduras estén pochadas." },
-      { "id": "desmenuzar", "title": "Incorporar las carnes", "text": "Añade la ternera y el cerdo picados. Remueve bien y rompe los grumos con la cuchara." },
-      { "id": "concentrado", "title": "Añadir el concentrado de tomate", "text": "Cuando la carne haya tomado color, añade el concentrado de tomate, sal y pimienta negra." },
-      { "id": "leche", "title": "Reducir la leche", "text": "Vierte la leche y espera a que se reduzca." },
-      { "id": "vino", "title": "Reducir el vino", "text": "Vierte el vino tinto y deja que se reduzca antes de añadir el tomate triturado." },
-      { "id": "reduccion-lenta", "title": "Reducir a fuego medio-bajo", "text": "Añade el tomate triturado. Llena la lata hasta la mitad con agua, vierte esa agua en la olla y añade una hoja de laurel. Deja reducir unas dos horas. Si el guiso se espesa antes, añade un poco del caldo reservado.", "durationMinutes": 120 },
-      { "id": "caldo-por-tandas", "title": "Incorporar el caldo en tres tandas", "text": "Reparte los 500 ml de caldo en tres tandas, contando el caldo que ya hayas añadido durante la reducción. Espera a que se reduzca cada tanda antes de añadir la siguiente." },
-      { "id": "salsa-en-sarten", "phase": "plating", "title": "Poner el ragù en la sartén", "text": "Pon la boloñesa en una sartén." },
-      { "id": "pasta-en-sarten", "phase": "plating", "title": "Añadir la pasta", "text": "Pasa la pasta cocida a la sartén con el ragù y reserva parte del agua de cocción." },
-      { "id": "agua-de-coccion", "phase": "plating", "title": "Ligar con el agua de cocción", "text": "Añade un poco del agua de cocción de la pasta y mezcla." },
-      { "id": "acabar-con-manteca", "phase": "plating", "title": "Terminar con manteca", "text": "Añade una nuez de manteca y mezcla hasta que se integre." }
+      {
+        "id": "verduras",
+        "phase": "Salsa boloñesa",
+        "title": "Picar las verduras",
+        "text": "Pela y pica en brunoise fina la cebolla, las zanahorias y el apio. Reserva."
+      },
+      {
+        "id": "panceta",
+        "phase": "Salsa boloñesa",
+        "title": "Cortar la panceta",
+        "text": "Corta la panceta en taquitos pequeños y resérvala."
+      },
+      {
+        "id": "fundir",
+        "phase": "Salsa boloñesa",
+        "title": "Arrancar la panceta en frío",
+        "text": "Pon la panceta, un chorro generoso de AOVE y un poco de agua en la cacerola fría. Cocina a fuego medio-alto hasta que suelte grasa."
+      },
+      {
+        "id": "pochar",
+        "phase": "Salsa boloñesa",
+        "title": "Pochar las verduras",
+        "text": "Añade las verduras, sal y pimienta. Pocha durante unos 5 minutos, hasta que los bordes empiecen a verse translúcidos.",
+        "durationMinutes": 5
+      },
+      {
+        "id": "carne",
+        "phase": "Salsa boloñesa",
+        "title": "Incorporar la carne",
+        "text": "Añade las carnes picadas y desmenúzalas con la espátula mientras las mezclas con las verduras."
+      },
+      {
+        "id": "tomate-concentrado",
+        "phase": "Salsa boloñesa",
+        "title": "Tostar el concentrado",
+        "text": "Haz un hueco en el centro, añade el concentrado de tomate y tuéstalo 20 segundos antes de integrarlo."
+      },
+      {
+        "id": "leche",
+        "phase": "Salsa boloñesa",
+        "title": "Reducir la leche",
+        "text": "Añade la leche entera y deja que se reduzca casi por completo, unos 3 minutos.",
+        "durationMinutes": 3
+      },
+      {
+        "id": "vino",
+        "phase": "Salsa boloñesa",
+        "title": "Reducir el vino",
+        "text": "Añade el vino blanco seco y déjalo reducir unos 3 minutos.",
+        "durationMinutes": 3
+      },
+      {
+        "id": "liquidos",
+        "phase": "Salsa boloñesa",
+        "title": "Añadir tomate, agua y caldo",
+        "text": "Vierte el tomate triturado. Llena la lata de agua, añádela a la cacerola e incorpora el caldo."
+      },
+      {
+        "id": "laurel",
+        "phase": "Salsa boloñesa",
+        "title": "Cocer a fuego medio-bajo",
+        "text": "Añade el laurel y cuece unas dos horas, removiendo de vez en cuando.",
+        "durationMinutes": 120
+      },
+      {
+        "id": "ajustar",
+        "phase": "Salsa boloñesa",
+        "title": "Ajustar el ragù",
+        "text": "Retira del fuego cuando la salsa esté espesa. Corrige de sal y pimienta."
+      },
+      {
+        "id": "sarten",
+        "phase": "plating",
+        "title": "Calentar una porción de ragù",
+        "text": "Pon una porción de salsa en una sartén a fuego medio-alto."
+      },
+      {
+        "id": "cocer",
+        "phase": "plating",
+        "title": "Cocer la pasta",
+        "text": "Cuece la pasta según el envase y pásala a la sartén. Reserva un vaso de agua de cocción."
+      },
+      {
+        "id": "ligar",
+        "phase": "plating",
+        "title": "Emulsionar en la sartén",
+        "text": "Saltea enérgicamente y añade agua de cocción poco a poco hasta ligar una salsa cremosa."
+      },
+      {
+        "id": "mantequilla",
+        "phase": "plating",
+        "title": "Añadir la mantequilla",
+        "text": "Emulsiona una nuez de mantequilla con la pasta y sirve de inmediato."
+      },
+      {
+        "id": "servir",
+        "phase": "plating",
+        "title": "Terminar con ragù y parmesano",
+        "text": "Añade un poco más de salsa por encima y termina con parmesano rallado."
+      }
     ],
-    "tags": ["fuego lento", "pasta", "boloñesa"],
+    "tags": [
+      "fuego lento",
+      "pasta",
+      "boloñesa"
+    ],
     "subrecipeIds": [],
-    "sourceNote": "Versión de casa aportada para el grimorio. La reducción principal dura unas dos horas. El tiempo total y el rendimiento quedan por registrar."
+    "sourceNote": "Receta de casa inspirada en Marcella Hazan.",
+    "ingredientDifficulty": "Fácil"
   },
- {"id":"curry-japones","title":"Curry japonés","categoryId":"platos-principales","status":"needs-review","origin":"Japón · estilo por revisar","description":"Guiso reconfortante de verduras y salsa especiada, servido con arroz.","story":"Una comida de posada para recuperar fuerzas antes del próximo camino.","image":"","difficulty":"A media luz","times":{"prep":20,"cook":45,"rest":5},"servings":4,"rating":null,"reward":"+20 PX · Despertar especiado","ingredients":[{"ingredientId":"pollo","amount":450,"unit":"g","scaling":"proportional"},{"ingredientId":"cebolla","amount":250,"unit":"g","scaling":"proportional"},{"ingredientId":"zanahoria","amount":180,"unit":"g","scaling":"proportional"},{"ingredientId":"arroz","amount":300,"unit":"g","scaling":"proportional"}],"utensils":["Olla","Cuchillo","Tabla"],"steps":[{"id":"cortar","title":"Preparar los ingredientes","text":"Corta el pollo y las verduras en piezas de tamaño parecido.","durationMinutes":15},{"id":"guisar","title":"Cocinar el guiso","text":"Dora el pollo, añade las verduras y líquido suficiente. Cocina hasta que todo esté tierno. Integra la base de curry elegida.","durationMinutes":35},{"id":"arroz","title":"Acompañar","text":"Prepara el arroz de acuerdo con su variedad y envase.","durationMinutes":20}],"tags":["guiso","demostración"],"subrecipeIds":[],"sourceNote":"Fórmula de demostración, pendiente de revisión."},
- {"id":"ramen-tonkotsu","title":"Ramen tonkotsu","categoryId":"sopas-caldos","status":"needs-review","origin":"Japón · estilo por revisar","description":"Cuenco de caldo, fideos y acompañamientos por ensamblar.","story":"Un cuenco humeante al final de una larga jornada de viaje.","image":"","difficulty":"Expedición","times":{"prep":40,"cook":480,"rest":0},"servings":4,"rating":null,"reward":"+45 PX · Cartógrafo del caldo","ingredients":[{"ingredientId":"caldo-tonkotsu","amount":1,"unit":"lote","scaling":"fixed","note":"Subreceta de demostración"},{"ingredientId":"ajo","amount":1,"unit":"al gusto","scaling":"to-taste"}],"utensils":["Olla grande","Colador fino","Cazo"],"steps":[{"id":"caldo","title":"Preparar el caldo","text":"Consulta la preparación de caldo vinculada y planifica su cocción con antelación.","durationMinutes":480},{"id":"montaje","title":"Montar el cuenco","text":"Prepara los componentes y ensambla justo antes de servir.","durationMinutes":15}],"tags":["caldo","subreceta"],"subrecipeIds":["mayu"],"sourceNote":"Boceto conceptual, pendiente de revisión."},
- {"id":"mayu","title":"Mayu","categoryId":"salsas-condimentos","status":"needs-review","origin":"Japón · nombre y técnica por revisar","description":"Aceite oscuro de ajo tostado propuesto como condimento para ramen.","story":"Una gota de tinta negra que cruza la superficie del caldo.","image":"","difficulty":"Sencilla","times":{"prep":5,"cook":15,"rest":0},"servings":1,"rating":null,"reward":"+12 PX · Alquimia aromática","ingredients":[{"ingredientId":"ajo","amount":6,"unit":"unidades","scaling":"proportional"}],"utensils":["Cazo pequeño","Colador"],"steps":[{"id":"tostar","title":"Tostar con cuidado","text":"Dora el ajo lentamente en aceite y detén la cocción antes de que el sabor resulte acre. Deja enfriar y procesa con precaución.","durationMinutes":15}],"tags":["aceite","ramen"],"subrecipeIds":[],"sourceNote":"Preparación provisional. Técnica y proporciones pendientes de revisión."},
- {"id":"citrus-cheong","title":"Citrus cheong","categoryId":"conservas","status":"needs-review","origin":"Corea · preparación por revisar","description":"Maceración cítrica azucarada presentada como experimento de despensa.","story":"Un frasco dorado para abrir cuando el invierno muerda las ventanas.","image":"","difficulty":"Sencilla","times":{"prep":20,"cook":0,"rest":10080},"servings":1,"rating":null,"reward":"+18 PX · Custodio del frasco","ingredients":[{"ingredientId":"citricos","amount":500,"unit":"g","scaling":"proportional"}],"utensils":["Frasco limpio","Cuchillo","Tabla"],"steps":[{"id":"cortar","title":"Preparar los cítricos","text":"Lava y corta los cítricos. Retira semillas y revisa proporciones de azúcar, higiene y conservación antes de elaborar una versión final.","durationMinutes":20},{"id":"macerar","title":"Macerar","text":"Esta demo no establece una fórmula de conservación segura. Consulta una receta probada antes de preparar o almacenar alimentos.","durationMinutes":10080}],"tags":["maceración","demostración"],"subrecipeIds":[],"sourceNote":"Boceto provisional. Verificar identidad, proporciones y seguridad de conservación."}
-]}
+  {
+    "id": "curry-japones",
+    "title": "Curry japonés",
+    "categoryId": "platos-principales",
+    "status": "personal",
+    "origin": "Japón · Versión de casa",
+    "description": "Curry japonés con contramuslo de pollo, patata y zanahoria, servido con arroz japonés. También se puede preparar con cerdo o ternera.",
+    "story": "El ajo y el jengibre perfuman el sofrito. Las pastillas de curry se incorporan al final para dar cuerpo a la salsa.",
+    "image": "",
+    "difficulty": "A media luz",
+    "times": {
+      "prep": 20,
+      "prepEstimated": true,
+      "cook": 50,
+      "cookEstimated": true,
+      "rest": 0
+    },
+    "servings": 4,
+    "rating": null,
+    "reward": "+20 PX · Despertar especiado",
+    "ingredients": [
+      {
+        "ingredientId": "contramuslo-pollo",
+        "amount": 400,
+        "unit": "g",
+        "scaling": "proportional",
+        "note": "También puedes usar cerdo o ternera"
+      },
+      {
+        "ingredientId": "pastilla-curry-japones",
+        "amount": 0.5,
+        "unit": "paquete",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "laurel",
+        "amount": 2,
+        "unit": "hojas",
+        "scaling": "proportional",
+        "optional": true,
+        "note": "Opcional"
+      },
+      {
+        "ingredientId": "cebolla",
+        "amount": 1,
+        "unit": "unidad",
+        "scaling": "proportional",
+        "note": "Mediana"
+      },
+      {
+        "ingredientId": "patata",
+        "amount": 2,
+        "unit": "unidades",
+        "scaling": "proportional",
+        "note": "Medianas, unos 200 g cada una"
+      },
+      {
+        "ingredientId": "zanahoria",
+        "amount": 2,
+        "unit": "unidades",
+        "scaling": "proportional",
+        "note": "Unos 125 g cada una"
+      },
+      {
+        "ingredientId": "ajo",
+        "amount": 2,
+        "unit": "dientes",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "jengibre",
+        "amount": 4,
+        "unit": "rodajas",
+        "scaling": "proportional",
+        "note": "Finas"
+      },
+      {
+        "ingredientId": "sal",
+        "amount": 0.5,
+        "unit": "cucharadita",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "pimienta-negra",
+        "amount": 0.5,
+        "unit": "cucharadita",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "agua",
+        "amount": null,
+        "unit": "",
+        "scaling": "fixed",
+        "note": "Hasta cubrir el pollo"
+      },
+      {
+        "ingredientId": "aceite-vegetal",
+        "amount": null,
+        "unit": "",
+        "scaling": "fixed",
+        "note": "Un poco para saltear"
+      },
+      {
+        "ingredientId": "arroz",
+        "amount": null,
+        "unit": "",
+        "scaling": "fixed",
+        "note": "Arroz japonés recién cocido, para servir"
+      },
+      {
+        "ingredientId": "nori",
+        "amount": null,
+        "unit": "",
+        "scaling": "fixed",
+        "optional": true,
+        "note": "Opcional, en polvo para decorar"
+      }
+    ],
+    "utensils": [
+      "Olla",
+      "Cuchillo y tabla",
+      "Pelador",
+      "Cuenco",
+      "Cuchara de cocina"
+    ],
+    "steps": [
+      {
+        "id": "cortar",
+        "title": "Preparar los ingredientes",
+        "text": "Corta el pollo en dados grandes. Pela y corta las patatas en trozos grandes y déjalas en agua con sal para que no se oxiden. Corta la cebolla en juliana y la zanahoria en trozos de un bocado. Pica el ajo y el jengibre."
+      },
+      {
+        "id": "saltear",
+        "title": "Saltear las verduras",
+        "text": "Calienta un poco de aceite vegetal en una olla y saltea el ajo y el jengibre. Cuando suelten su aroma, añade la cebolla y la zanahoria. Saltea hasta que la cebolla se ablande."
+      },
+      {
+        "id": "pollo",
+        "title": "Incorporar el pollo",
+        "text": "Agrega el pollo, la sal y la pimienta negra. Saltea hasta que los dados tomen color por fuera. Terminarán de cocinarse en el guiso."
+      },
+      {
+        "id": "guisar",
+        "title": "Cocer con patata y laurel",
+        "text": "Añade agua hasta cubrir el pollo. Escurre las patatas y agrégalas a la olla junto con el laurel, si lo usas. Cocina 20 minutos a fuego medio.",
+        "durationMinutes": 20
+      },
+      {
+        "id": "curry",
+        "title": "Disolver el curry",
+        "text": "Parte la pastilla antes de abrir el paquete para que se disuelva mejor. Añade la cantidad indicada tras los primeros 20 minutos de cocción y remueve bien. Cocina 20 minutos más a fuego lento.",
+        "durationMinutes": 20
+      },
+      {
+        "id": "arroz",
+        "title": "Servir con arroz japonés",
+        "text": "Pon arroz japonés recién cocido en el plato y sirve el curry a un lado. Si quieres, termina con un poco de alga nori en polvo."
+      }
+    ],
+    "tags": [
+      "curry",
+      "guiso",
+      "pollo",
+      "cerdo",
+      "ternera",
+      "arroz japonés"
+    ],
+    "subrecipeIds": [],
+    "sourceNote": "La preparación se estima en 20 minutos. La cocción incluye los dos tramos de 20 minutos del guiso y unos 10 minutos de salteado. Puedes cocer el arroz en paralelo. Si usas cerdo o ternera, ajusta la cocción al corte."
+  },
+  {
+    "id": "ramen-tonkotsu",
+    "title": "Ramen tonkotsu",
+    "categoryId": "sopas-caldos",
+    "status": "personal",
+    "origin": "Japón · Versión de casa",
+    "description": "Ramen de caldo tonkotsu con chashu de panceta, fideos, huevo cocido, beni shoga, setas oreja de madera y cebolleta. El caldo y el chashu se preparan en dos días.",
+    "story": "El hervor rápido emulsiona la grasa y el colágeno de los huesos de cerdo y da un paitan cremoso, frente a la transparencia de un chintan. El shio tare realza el caldo sin oscurecerlo y el chashu de panceta remata el bol.",
+    "image": "",
+    "difficulty": "Avanzada",
+    "times": {
+      "total": 2880,
+      "active": null
+    },
+    "servings": 7,
+    "rating": null,
+    "reward": "+45 PX · Cartógrafo del caldo",
+    "ingredients": [
+      {
+        "ingredientId": "manitas-cerdo",
+        "amount": 2,
+        "unit": "unidades",
+        "group": "Caldo tonkotsu",
+        "scaling": "proportional",
+        "note": "En rodajas, unos 500 g por unidad"
+      },
+      {
+        "ingredientId": "espinazo-cerdo",
+        "amount": 1.5,
+        "unit": "kg",
+        "group": "Caldo tonkotsu",
+        "scaling": "proportional",
+        "note": "Fresco o salado"
+      },
+      {
+        "ingredientId": "agua",
+        "amount": 5,
+        "unit": "l",
+        "group": "Caldo tonkotsu",
+        "scaling": "proportional",
+        "note": "Para la cocción, más la necesaria para remojo y reposición"
+      },
+      {
+        "ingredientId": "cebolleta-china",
+        "amount": 5,
+        "unit": "unidades",
+        "group": "Caldo tonkotsu",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "jengibre",
+        "amount": 5,
+        "unit": "cm",
+        "group": "Caldo tonkotsu",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "ajo",
+        "amount": 10,
+        "unit": "dientes",
+        "group": "Caldo tonkotsu",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "cebolla",
+        "amount": 0.5,
+        "unit": "unidad",
+        "group": "Caldo tonkotsu",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "agua",
+        "amount": 600,
+        "unit": "ml",
+        "group": "Shio tare y dashi",
+        "scaling": "proportional",
+        "note": "Fría, para el dashi"
+      },
+      {
+        "ingredientId": "kombu",
+        "amount": 15,
+        "unit": "g",
+        "group": "Shio tare y dashi",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "niboshi",
+        "amount": 20,
+        "unit": "g",
+        "group": "Shio tare y dashi",
+        "scaling": "proportional",
+        "note": "Limpios"
+      },
+      {
+        "ingredientId": "katsuobushi",
+        "amount": 15,
+        "unit": "g",
+        "group": "Shio tare y dashi",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "sal",
+        "amount": 120,
+        "unit": "g",
+        "group": "Shio tare y dashi",
+        "scaling": "proportional",
+        "note": "Orientativa. 1 g por 5 g de dashi colado."
+      },
+      {
+        "ingredientId": "vinagre-arroz",
+        "amount": 5,
+        "unit": "ml",
+        "group": "Shio tare y dashi",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "tocino-iberico",
+        "amount": 350,
+        "unit": "g",
+        "group": "Aceite aromático",
+        "scaling": "proportional",
+        "note": "Para fundir y colar"
+      },
+      {
+        "ingredientId": "grasa-cerdo",
+        "amount": 175,
+        "unit": "ml",
+        "group": "Aceite aromático",
+        "scaling": "proportional",
+        "prepared": true,
+        "note": "Del tocino fundido"
+      },
+      {
+        "ingredientId": "aceite-girasol",
+        "amount": 100,
+        "unit": "ml",
+        "group": "Aceite aromático",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "cebolleta-china",
+        "amount": 3,
+        "unit": "unidades",
+        "group": "Aceite aromático",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "ajo",
+        "amount": 3,
+        "unit": "dientes",
+        "group": "Aceite aromático",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "katsuobushi",
+        "amount": 1,
+        "unit": "cucharadita",
+        "group": "Aceite aromático",
+        "scaling": "proportional",
+        "note": "Triturado en polvo"
+      },
+      {
+        "ingredientId": "panceta",
+        "amount": 500,
+        "unit": "g",
+        "group": "Chashu",
+        "scaling": "proportional",
+        "note": "Sin hueso"
+      },
+      {
+        "ingredientId": "cebolleta-china",
+        "amount": 4,
+        "unit": "unidades",
+        "group": "Chashu",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "ajo",
+        "amount": 6,
+        "unit": "dientes",
+        "group": "Chashu",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "jengibre",
+        "amount": 4,
+        "unit": "cm",
+        "group": "Chashu",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "salsa-soja",
+        "amount": 250,
+        "unit": "ml",
+        "group": "Chashu",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "mirin",
+        "amount": 250,
+        "unit": "ml",
+        "group": "Chashu",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "sake",
+        "amount": 250,
+        "unit": "ml",
+        "group": "Chashu",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "azucar",
+        "amount": 100,
+        "unit": "g",
+        "group": "Chashu",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "agua",
+        "amount": 250,
+        "unit": "ml",
+        "group": "Chashu",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "shiitake",
+        "amount": 5,
+        "unit": "unidades",
+        "group": "Chashu",
+        "scaling": "proportional",
+        "note": "Deshidratados"
+      },
+      {
+        "ingredientId": "caldo-tonkotsu",
+        "amount": 500,
+        "unit": "ml",
+        "group": "Montaje de los boles",
+        "scaling": "proportional",
+        "perServing": true,
+        "note": "500 ml por bol, del lote preparado",
+        "prepared": true
+      },
+      {
+        "ingredientId": "shio-tare",
+        "amount": 50,
+        "unit": "ml",
+        "group": "Montaje de los boles",
+        "scaling": "proportional",
+        "perServing": true,
+        "note": "50 ml por bol, del lote preparado",
+        "prepared": true
+      },
+      {
+        "ingredientId": "aceite-ramen",
+        "amount": 25,
+        "unit": "ml",
+        "group": "Montaje de los boles",
+        "scaling": "proportional",
+        "perServing": true,
+        "note": "25 ml por bol, del lote preparado",
+        "prepared": true
+      },
+      {
+        "ingredientId": "noodles-ramen",
+        "amount": null,
+        "unit": "",
+        "group": "Montaje de los boles",
+        "scaling": "fixed"
+      },
+      {
+        "ingredientId": "huevo",
+        "amount": 1,
+        "unit": "unidad",
+        "group": "Montaje de los boles",
+        "scaling": "proportional",
+        "perServing": true,
+        "note": "Cocido"
+      },
+      {
+        "ingredientId": "beni-shoga",
+        "amount": null,
+        "unit": "",
+        "group": "Montaje de los boles",
+        "scaling": "fixed"
+      },
+      {
+        "ingredientId": "oreja-madera",
+        "amount": null,
+        "unit": "",
+        "group": "Montaje de los boles",
+        "scaling": "fixed"
+      },
+      {
+        "ingredientId": "cebolleta-china",
+        "amount": null,
+        "unit": "",
+        "group": "Montaje de los boles",
+        "scaling": "fixed",
+        "note": "Picada"
+      },
+      {
+        "ingredientId": "chashu",
+        "amount": 1,
+        "unit": "porción",
+        "group": "Montaje de los boles",
+        "scaling": "proportional",
+        "perServing": true,
+        "note": "Una o dos rodajas del lote preparado",
+        "prepared": true
+      }
+    ],
+    "utensils": [
+      "Cacerola grande con tapa",
+      "Cazo",
+      "Colador",
+      "Báscula",
+      "Termómetro",
+      "Cuerda de carnicero",
+      "Recipientes para refrigerar",
+      "Sartén o soplete culinario"
+    ],
+    "steps": [
+      {
+        "id": "remojar",
+        "phase": "Caldo tonkotsu",
+        "title": "Remojar los huesos",
+        "text": "Cubre las manitas y el espinazo con agua fría y refrigera al menos 12 horas. Cambia el agua dos veces.",
+        "durationMinutes": 720
+      },
+      {
+        "id": "hervor",
+        "phase": "Caldo tonkotsu",
+        "title": "Arrancar el caldo",
+        "text": "Aclara los huesos y cúbrelos con el agua indicada para el caldo. Lleva a ebullición a fuego alto y ajusta a medio o medio-alto para mantener un hervor rápido."
+      },
+      {
+        "id": "espumar",
+        "phase": "Caldo tonkotsu",
+        "title": "Espumar y cocer",
+        "text": "Retira las impurezas durante la primera hora. Cuando la espuma sea blanca, tapa y mantén el hervor rápido ocho horas más. Repón el agua evaporada.",
+        "durationMinutes": 540
+      },
+      {
+        "id": "aromaticos",
+        "phase": "Caldo tonkotsu",
+        "title": "Añadir los aromáticos",
+        "text": "Al cumplirse nueve horas, añade las cebolletas troceadas, el jengibre pelado y en rodajas, los ajos pelados y la cebolla en trozos. Cuece tapado una hora más.",
+        "durationMinutes": 60
+      },
+      {
+        "id": "colar-caldo",
+        "phase": "Caldo tonkotsu",
+        "title": "Colar el caldo",
+        "text": "Cuela y descarta los sólidos. Si lo vas a enfriar, usa un baño de hielo. Puedes remover con una batidora de mano para ayudar a homogeneizar la emulsión."
+      },
+      {
+        "id": "dashi-frio",
+        "phase": "Shio tare y dashi",
+        "title": "Infusionar el dashi en frío",
+        "text": "Quita cabezas y tripas a los niboshi. Refrigera el agua, el kombu, los niboshi y el katsuobushi durante 12 horas.",
+        "durationMinutes": 720
+      },
+      {
+        "id": "dashi-caliente",
+        "phase": "Shio tare y dashi",
+        "title": "Calentar suavemente",
+        "text": "Pasa el contenido a un cazo y calienta a fuego bajo alrededor de una hora, controlando con un termómetro hasta alcanzar unos 50 °C.",
+        "durationMinutes": 60
+      },
+      {
+        "id": "sal-tare",
+        "phase": "Shio tare y dashi",
+        "title": "Pesar y sazonar el dashi",
+        "text": "Cuela y pesa el dashi. Devuélvelo al cazo y añade 1 g de sal por cada 5 g de líquido. Remueve a fuego medio hasta disolver."
+      },
+      {
+        "id": "vinagre",
+        "phase": "Shio tare y dashi",
+        "title": "Añadir el vinagre",
+        "text": "Apaga el fuego, añade el vinagre de arroz y mezcla."
+      },
+      {
+        "id": "tocino",
+        "phase": "Aceite aromático",
+        "title": "Fundir el tocino",
+        "text": "Corta el tocino en cubos y caliéntalo a fuego medio unos 30 minutos, hasta que suelte la grasa.",
+        "durationMinutes": 30
+      },
+      {
+        "id": "picar-aceite",
+        "phase": "Aceite aromático",
+        "title": "Preparar los aromáticos",
+        "text": "Pica la cebolleta y el ajo. Tritura el katsuobushi."
+      },
+      {
+        "id": "colar-grasa",
+        "phase": "Aceite aromático",
+        "title": "Colar la grasa",
+        "text": "Cuela los sólidos y reserva la grasa."
+      },
+      {
+        "id": "infusion-aceite",
+        "phase": "Aceite aromático",
+        "title": "Calentar el aceite y los aromáticos",
+        "text": "Añade a un cazo las cantidades indicadas de grasa colada y aceite de girasol, junto con los aromáticos. Calienta a fuego medio hasta que los aromáticos burbujeen."
+      },
+      {
+        "id": "colar-aceite",
+        "phase": "Aceite aromático",
+        "title": "Colar el aceite",
+        "text": "Retira del fuego y cuela con cuidado."
+      },
+      {
+        "id": "atar",
+        "phase": "Chashu",
+        "title": "Enrollar la panceta",
+        "text": "Enrolla la panceta y átala con cuerda de carnicero."
+      },
+      {
+        "id": "cortar-chashu",
+        "phase": "Chashu",
+        "title": "Cortar los aromáticos",
+        "text": "Trocea las cebolletas, pela los ajos y corta el jengibre pelado en rodajas grandes."
+      },
+      {
+        "id": "liquido-chashu",
+        "phase": "Chashu",
+        "title": "Preparar el líquido de cocción",
+        "text": "Junta los aromáticos, shiitake, salsa de soja, mirin, sake, azúcar y agua en la cacerola."
+      },
+      {
+        "id": "arrancar-chashu",
+        "phase": "Chashu",
+        "title": "Añadir la panceta",
+        "text": "Lleva a ebullición a fuego medio-alto. Cuando hierva, mete la panceta."
+      },
+      {
+        "id": "cocer-chashu",
+        "phase": "Chashu",
+        "title": "Cocer tapado",
+        "text": "Cocina tres horas y media con la tapa puesta y da la vuelta a la panceta cada media hora.",
+        "durationMinutes": 210
+      },
+      {
+        "id": "reposar-chashu",
+        "phase": "Chashu",
+        "title": "Reposar en frío",
+        "text": "Pasa la panceta y el líquido a un recipiente y deja reposar en la nevera toda la noche."
+      },
+      {
+        "id": "calentar-caldo",
+        "phase": "Montaje",
+        "title": "Calentar el caldo",
+        "text": "Calienta el caldo en un cazo a fuego medio."
+      },
+      {
+        "id": "templar-bol",
+        "phase": "Montaje",
+        "title": "Precalentar el bol",
+        "text": "Calienta en el microondas un bol apto parcialmente lleno de agua y vacíalo antes de montar."
+      },
+      {
+        "id": "noodles",
+        "phase": "Montaje",
+        "title": "Cocer los fideos",
+        "text": "Sigue las indicaciones del paquete y retíralos 30 segundos antes. Escúrrelos bien."
+      },
+      {
+        "id": "recalentar-chashu",
+        "phase": "Montaje",
+        "title": "Recalentar el chashu",
+        "text": "Corta una o dos rodajas y recaliéntalas en una sartén con un poco del líquido de cocción o con un soplete culinario."
+      },
+      {
+        "id": "montar",
+        "phase": "Montaje",
+        "title": "Montar y servir",
+        "text": "Por bol, añade 50 ml de tare, 25 ml de aceite y 500 ml de caldo. Alinea los fideos y termina con chashu, beni shoga, el huevo partido, setas oreja de madera y cebolleta. Sirve de inmediato."
+      }
+    ],
+    "tags": [
+      "ramen",
+      "caldo de cerdo",
+      "paitan",
+      "chashu",
+      "shio tare"
+    ],
+    "subrecipeIds": [],
+    "sourceNote": "Receta de casa aportada para el grimorio. El montaje muestra el total para los boles seleccionados y la referencia por bol. Ajusta la sal del tare al peso real del dashi colado.",
+    "ingredientDifficulty": "Avanzada",
+    "servingUnit": "bol"
+  },
+  {"id":"mayu","title":"Mayu","categoryId":"salsas-condimentos","status":"needs-review","origin":"Japón · nombre y técnica por revisar","description":"Aceite oscuro de ajo tostado propuesto como condimento para ramen.","story":"Una gota de tinta negra que cruza la superficie del caldo.","image":"","difficulty":"Sencilla","times":{"prep":5,"cook":15,"rest":0},"servings":1,"rating":null,"reward":"+12 PX · Alquimia aromática","ingredients":[{"ingredientId":"ajo","amount":6,"unit":"unidades","scaling":"proportional"}],"utensils":["Cazo pequeño","Colador"],"steps":[{"id":"tostar","title":"Tostar con cuidado","text":"Dora el ajo lentamente en aceite y detén la cocción antes de que el sabor resulte acre. Deja enfriar y procesa con precaución.","durationMinutes":15}],"tags":["aceite","ramen"],"subrecipeIds":[],"sourceNote":"Preparación provisional. Técnica y proporciones pendientes de revisión."},
+  {"id":"citrus-cheong","title":"Citrus cheong","categoryId":"conservas","status":"needs-review","origin":"Corea · preparación por revisar","description":"Maceración cítrica azucarada presentada como experimento de despensa.","story":"Un frasco dorado para abrir cuando el invierno muerda las ventanas.","image":"","difficulty":"Sencilla","times":{"prep":20,"cook":0,"rest":10080},"servings":1,"rating":null,"reward":"+18 PX · Custodio del frasco","ingredients":[{"ingredientId":"citricos","amount":500,"unit":"g","scaling":"proportional"}],"utensils":["Frasco limpio","Cuchillo","Tabla"],"steps":[{"id":"cortar","title":"Preparar los cítricos","text":"Lava y corta los cítricos. Retira semillas y revisa proporciones de azúcar, higiene y conservación antes de elaborar una versión final.","durationMinutes":20},{"id":"macerar","title":"Macerar","text":"Esta demo no establece una fórmula de conservación segura. Consulta una receta probada antes de preparar o almacenar alimentos.","durationMinutes":10080}],"tags":["maceración","demostración"],"subrecipeIds":[],"sourceNote":"Boceto provisional. Verificar identidad, proporciones y seguridad de conservación."}
+  ]
+}

@@ -8,5 +8,5 @@ export function createRouter({ onRoute }) {
     const sections = ['cover', 'home', 'library', 'ingredients', 'laboratory', 'back-cover'];
     return { view: sections.includes(parts[0]) ? parts[0] : 'cover' };
   }
-  return { start() { window.addEventListener('hashchange', () => onRoute(resolve())); onRoute(resolve()); } };
+  return { resolve, start() { window.addEventListener('hashchange', () => onRoute(resolve())); onRoute(resolve()); } };
 }
