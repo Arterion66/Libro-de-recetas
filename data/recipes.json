@@ -454,8 +454,8 @@
     "categoryId": "sopas-caldos",
     "status": "personal",
     "origin": "Japón · Versión de casa",
-    "description": "Ramen de caldo tonkotsu con chashu de panceta, fideos, huevo cocido, beni shoga, setas oreja de madera y cebolleta. El caldo y el chashu se preparan en dos días.",
-    "story": "El hervor rápido emulsiona la grasa y el colágeno de los huesos de cerdo y da un paitan cremoso, frente a la transparencia de un chintan. El shio tare realza el caldo sin oscurecerlo y el chashu de panceta remata el bol.",
+    "description": "Mientras hierve el caldo, prepara el chashu, el dashi, los huevos y el aceite. Al día siguiente, termina el tare y monta cada bol justo antes de servir.",
+    "story": "El espinazo aporta sabor y las manitas dan cuerpo. El hervor mantiene la grasa en suspensión y vuelve blanco el caldo. La sal se añade al final, en forma de shio tare, para poder ajustar cada bol.",
     "image": "",
     "difficulty": "Avanzada",
     "times": {
@@ -480,7 +480,7 @@
         "unit": "kg",
         "group": "Caldo tonkotsu",
         "scaling": "proportional",
-        "note": "Fresco o salado"
+        "note": "Preferiblemente fresco. Si es salado, desálalo antes."
       },
       {
         "ingredientId": "agua",
@@ -488,7 +488,7 @@
         "unit": "l",
         "group": "Caldo tonkotsu",
         "scaling": "proportional",
-        "note": "Para la cocción, más la necesaria para remojo y reposición"
+        "note": "Agua limpia para el caldo. Aparte, agua para blanquear y reponer."
       },
       {
         "ingredientId": "cebolleta-china",
@@ -539,14 +539,15 @@
         "unit": "g",
         "group": "Shio tare y dashi",
         "scaling": "proportional",
-        "note": "Limpios"
+        "note": "Sin cabeza ni vísceras. Si faltan, duplica el katsuobushi del dashi."
       },
       {
         "ingredientId": "katsuobushi",
         "amount": 15,
         "unit": "g",
         "group": "Shio tare y dashi",
-        "scaling": "proportional"
+        "scaling": "proportional",
+        "note": "En láminas. Usa el doble si omites los niboshi, como en el vídeo."
       },
       {
         "ingredientId": "sal",
@@ -554,7 +555,7 @@
         "unit": "g",
         "group": "Shio tare y dashi",
         "scaling": "proportional",
-        "note": "Orientativa. 1 g por 5 g de dashi colado."
+        "note": "Orientativa. Pesa el dashi colado y divide su peso entre cinco."
       },
       {
         "ingredientId": "vinagre-arroz",
@@ -569,16 +570,7 @@
         "unit": "g",
         "group": "Aceite aromático",
         "scaling": "proportional",
-        "note": "Para fundir y colar"
-      },
-      {
-        "ingredientId": "grasa-cerdo",
-        "amount": 175,
-        "unit": "ml",
-        "group": "Aceite aromático",
-        "scaling": "proportional",
-        "prepared": true,
-        "note": "Del tocino fundido"
+        "note": "En dados pequeños, para fundir en el aceite de girasol"
       },
       {
         "ingredientId": "aceite-girasol",
@@ -600,14 +592,6 @@
         "unit": "dientes",
         "group": "Aceite aromático",
         "scaling": "proportional"
-      },
-      {
-        "ingredientId": "katsuobushi",
-        "amount": 1,
-        "unit": "cucharadita",
-        "group": "Aceite aromático",
-        "scaling": "proportional",
-        "note": "Triturado en polvo"
       },
       {
         "ingredientId": "panceta",
@@ -679,7 +663,52 @@
         "unit": "unidades",
         "group": "Chashu",
         "scaling": "proportional",
-        "note": "Deshidratados"
+        "note": "Deshidratados. Reserva las setas guisadas para servir."
+      },
+      {
+        "ingredientId": "huevo",
+        "amount": 1,
+        "unit": "unidad",
+        "group": "Huevos marinados",
+        "scaling": "proportional",
+        "perServing": true,
+        "note": "Uno por bol. Usa huevos pasteurizados en cáscara si dejas la yema semilíquida."
+      },
+      {
+        "ingredientId": "salsa-soja",
+        "amount": 140,
+        "unit": "ml",
+        "group": "Huevos marinados",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "mirin",
+        "amount": 70,
+        "unit": "ml",
+        "group": "Huevos marinados",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "sake",
+        "amount": 70,
+        "unit": "ml",
+        "group": "Huevos marinados",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "agua",
+        "amount": 280,
+        "unit": "ml",
+        "group": "Huevos marinados",
+        "scaling": "proportional"
+      },
+      {
+        "ingredientId": "cebolleta-china",
+        "amount": null,
+        "unit": "",
+        "group": "Huevos marinados",
+        "scaling": "fixed",
+        "note": "Picada, para el adobo"
       },
       {
         "ingredientId": "caldo-tonkotsu",
@@ -716,16 +745,8 @@
         "amount": null,
         "unit": "",
         "group": "Montaje de los boles",
-        "scaling": "fixed"
-      },
-      {
-        "ingredientId": "huevo",
-        "amount": 1,
-        "unit": "unidad",
-        "group": "Montaje de los boles",
-        "scaling": "proportional",
-        "perServing": true,
-        "note": "Cocido"
+        "scaling": "fixed",
+        "note": "Una ración por bol, según el envase"
       },
       {
         "ingredientId": "beni-shoga",
@@ -739,7 +760,8 @@
         "amount": null,
         "unit": "",
         "group": "Montaje de los boles",
-        "scaling": "fixed"
+        "scaling": "fixed",
+        "note": "Opcional, preparada según el envase y picada"
       },
       {
         "ingredientId": "cebolleta-china",
@@ -747,7 +769,7 @@
         "unit": "",
         "group": "Montaje de los boles",
         "scaling": "fixed",
-        "note": "Picada"
+        "note": "En aros finos"
       },
       {
         "ingredientId": "chashu",
@@ -761,172 +783,234 @@
       }
     ],
     "utensils": [
-      "Cacerola grande con tapa",
+      "Olla grande con tapa y margen para el hervor",
+      "Cacerola para el chashu",
       "Cazo",
-      "Colador",
+      "Espumadera",
+      "Colador fino",
       "Báscula",
-      "Termómetro",
-      "Cuerda de carnicero",
-      "Recipientes para refrigerar",
+      "Hilo de cocina",
+      "Recipientes poco profundos",
+      "Hielo",
+      "Batidora de mano (opcional)",
       "Sartén o soplete culinario"
     ],
     "steps": [
       {
-        "id": "remojar",
-        "phase": "Caldo tonkotsu",
-        "title": "Remojar los huesos",
-        "text": "Cubre las manitas y el espinazo con agua fría y refrigera al menos 12 horas. Cambia el agua dos veces.",
-        "durationMinutes": 720
+        "id": "elegir",
+        "phase": "Día 1 · Caldo tonkotsu",
+        "title": "Elegir entre blanqueado y remojo",
+        "text": "Blanquear consiste en escaldar los huesos para retirar la sangre y las impurezas. Para hacerlo como en el vídeo, sigue los pasos 2 a 4. Si prefieres el remojo, cubre las manitas y el espinazo con agua fría, refrigera 12 h y cambia el agua dos veces. Escurre y salta al paso 5."
+      },
+      {
+        "id": "blanquear",
+        "phase": "Día 1 · Caldo tonkotsu",
+        "title": "Primer blanqueado",
+        "text": "Cubre las manitas y el espinazo con agua fría y calienta a fuego alto. Cuando el agua se vea rojiza y suba abundante espuma gris, justo al romper a hervir, retira los huesos con una espumadera. Desecha toda esa agua."
+      },
+      {
+        "id": "limpiar",
+        "phase": "Día 1 · Caldo tonkotsu",
+        "title": "Quitar los restos adheridos",
+        "text": "En un recipiente con agua fría, desprende con cuidado los coágulos y la espuma pegados a cada pieza, sobre todo entre las vértebras. Conserva la piel y los tejidos blandos de las manitas. Lava la olla."
+      },
+      {
+        "id": "segundo-blanqueado",
+        "phase": "Día 1 · Caldo tonkotsu",
+        "title": "Segundo blanqueado",
+        "text": "Cubre otra vez con agua limpia y vuelve a llevar al hervor. Este escaldado es más corto. Bajo la espuma el agua debería verse más clara, sin el tono rojo inicial. Descarta el agua, retira los restos y limpia la olla."
       },
       {
         "id": "hervor",
-        "phase": "Caldo tonkotsu",
-        "title": "Arrancar el caldo",
-        "text": "Aclara los huesos y cúbrelos con el agua indicada para el caldo. Lleva a ebullición a fuego alto y ajusta a medio o medio-alto para mantener un hervor rápido."
+        "phase": "Día 1 · Caldo tonkotsu",
+        "title": "Empezar el caldo con agua limpia",
+        "text": "Pon los huesos en la olla y añade el agua indicada para el caldo. Deja espacio para que hierva sin rebosar. Lleva a ebullición a fuego alto. Empieza a contar las 10 horas en este momento. Reserva la sal para el tare."
       },
       {
         "id": "espumar",
-        "phase": "Caldo tonkotsu",
-        "title": "Espumar y cocer",
-        "text": "Retira las impurezas durante la primera hora. Cuando la espuma sea blanca, tapa y mantén el hervor rápido ocho horas más. Repón el agua evaporada.",
-        "durationMinutes": 540
-      },
-      {
-        "id": "aromaticos",
-        "phase": "Caldo tonkotsu",
-        "title": "Añadir los aromáticos",
-        "text": "Al cumplirse nueve horas, añade las cebolletas troceadas, el jengibre pelado y en rodajas, los ajos pelados y la cebolla en trozos. Cuece tapado una hora más.",
+        "phase": "Día 1 · Caldo tonkotsu",
+        "title": "Primera hora · espumar",
+        "text": "Retira con la espumadera los restos grises que suban a la superficie. Cuando la espuma sea clara y el líquido empiece a blanquear, deja que la grasa se integre en el caldo.",
         "durationMinutes": 60
       },
       {
-        "id": "colar-caldo",
-        "phase": "Caldo tonkotsu",
-        "title": "Colar el caldo",
-        "text": "Cuela y descarta los sólidos. Si lo vas a enfriar, usa un baño de hielo. Puedes remover con una batidora de mano para ayudar a homogeneizar la emulsión."
-      },
-      {
-        "id": "dashi-frio",
-        "phase": "Shio tare y dashi",
-        "title": "Infusionar el dashi en frío",
-        "text": "Quita cabezas y tripas a los niboshi. Refrigera el agua, el kombu, los niboshi y el katsuobushi durante 12 horas.",
-        "durationMinutes": 720
-      },
-      {
-        "id": "dashi-caliente",
-        "phase": "Shio tare y dashi",
-        "title": "Calentar suavemente",
-        "text": "Pasa el contenido a un cazo y calienta a fuego bajo alrededor de una hora, controlando con un termómetro hasta alcanzar unos 50 °C.",
-        "durationMinutes": 60
-      },
-      {
-        "id": "sal-tare",
-        "phase": "Shio tare y dashi",
-        "title": "Pesar y sazonar el dashi",
-        "text": "Cuela y pesa el dashi. Devuélvelo al cazo y añade 1 g de sal por cada 5 g de líquido. Remueve a fuego medio hasta disolver."
-      },
-      {
-        "id": "vinagre",
-        "phase": "Shio tare y dashi",
-        "title": "Añadir el vinagre",
-        "text": "Apaga el fuego, añade el vinagre de arroz y mezcla."
-      },
-      {
-        "id": "tocino",
-        "phase": "Aceite aromático",
-        "title": "Fundir el tocino",
-        "text": "Corta el tocino en cubos y caliéntalo a fuego medio unos 30 minutos, hasta que suelte la grasa.",
-        "durationMinutes": 30
-      },
-      {
-        "id": "picar-aceite",
-        "phase": "Aceite aromático",
-        "title": "Preparar los aromáticos",
-        "text": "Pica la cebolleta y el ajo. Tritura el katsuobushi."
-      },
-      {
-        "id": "colar-grasa",
-        "phase": "Aceite aromático",
-        "title": "Colar la grasa",
-        "text": "Cuela los sólidos y reserva la grasa."
-      },
-      {
-        "id": "infusion-aceite",
-        "phase": "Aceite aromático",
-        "title": "Calentar el aceite y los aromáticos",
-        "text": "Añade a un cazo las cantidades indicadas de grasa colada y aceite de girasol, junto con los aromáticos. Calienta a fuego medio hasta que los aromáticos burbujeen."
-      },
-      {
-        "id": "colar-aceite",
-        "phase": "Aceite aromático",
-        "title": "Colar el aceite",
-        "text": "Retira del fuego y cuela con cuidado."
+        "id": "mantener",
+        "phase": "Día 1 · Caldo tonkotsu",
+        "title": "De la hora 1 a la 9 · mantener el hervor",
+        "text": "Tapa y ajusta el fuego para que las burbujas agiten los huesos sin que el caldo se desborde. Repón el agua evaporada y recupera el hervor. Mientras tanto, prepara el chashu, el dashi, los huevos y el aceite. Programa un aviso para añadir los aromáticos al final de estas 8 horas.",
+        "durationMinutes": 480
       },
       {
         "id": "atar",
-        "phase": "Chashu",
+        "phase": "Día 1 · Chashu",
         "title": "Enrollar la panceta",
-        "text": "Enrolla la panceta y átala con cuerda de carnicero."
-      },
-      {
-        "id": "cortar-chashu",
-        "phase": "Chashu",
-        "title": "Cortar los aromáticos",
-        "text": "Trocea las cebolletas, pela los ajos y corta el jengibre pelado en rodajas grandes."
+        "text": "Iguala el grosor de la panceta. Puedes dejar la piel para que quede gelatinosa. Enrolla desde la parte más gruesa y ata el cilindro con hilo de cocina para que mantenga la forma."
       },
       {
         "id": "liquido-chashu",
-        "phase": "Chashu",
+        "phase": "Día 1 · Chashu",
         "title": "Preparar el líquido de cocción",
-        "text": "Junta los aromáticos, shiitake, salsa de soja, mirin, sake, azúcar y agua en la cacerola."
+        "text": "Mezcla en una cacerola la soja, el mirin, el sake, el azúcar y el agua del chashu. Añade los shiitake secos, los ajos pelados, el jengibre en rodajas y la cebolleta troceada."
       },
       {
         "id": "arrancar-chashu",
-        "phase": "Chashu",
-        "title": "Añadir la panceta",
-        "text": "Lleva a ebullición a fuego medio-alto. Cuando hierva, mete la panceta."
+        "phase": "Día 1 · Chashu",
+        "title": "Introducir la panceta",
+        "text": "Lleva el líquido a ebullición a fuego medio-alto. Haz un hueco entre los aromáticos, coloca la panceta en el centro y baja el fuego."
       },
       {
         "id": "cocer-chashu",
-        "phase": "Chashu",
-        "title": "Cocer tapado",
-        "text": "Cocina tres horas y media con la tapa puesta y da la vuelta a la panceta cada media hora.",
+        "phase": "Día 1 · Chashu",
+        "title": "Guisar y girar cada media hora",
+        "text": "Cuece tapado a fuego bajo unas 3 h y media. Dale la vuelta cada 30 minutos para que tome sabor por todos lados. Mientras se cocina, empieza el dashi y los huevos.",
         "durationMinutes": 210
       },
       {
         "id": "reposar-chashu",
-        "phase": "Chashu",
-        "title": "Reposar en frío",
-        "text": "Pasa la panceta y el líquido a un recipiente y deja reposar en la nevera toda la noche."
+        "phase": "Día 1 · Chashu",
+        "title": "Comprobar la textura y refrigerar",
+        "text": "Al pinchar la panceta, el palillo debe entrar sin resistencia. Reserva los shiitake para el montaje. Enfría rápidamente la carne y su jugo en recipientes poco profundos y refrigera la panceta en su líquido toda la noche."
+      },
+      {
+        "id": "dashi-frio",
+        "phase": "Día 1 · Dashi en frío",
+        "title": "Sumergir los ingredientes",
+        "text": "Retira la cabeza y las vísceras de los niboshi. En un tarro mezcla el agua fría del dashi, el kombu, el katsuobushi y los niboshi. Si prescindes de estos últimos, duplica el katsuobushi como en el vídeo."
+      },
+      {
+        "id": "reposar-dashi",
+        "phase": "Día 1 · Dashi en frío",
+        "title": "Infusionar durante la noche",
+        "text": "Humedece bien las láminas de bonito para que todo quede sumergido. Tapa y deja en la nevera unas 12 horas. Al día siguiente, cuela el dashi antes de calentarlo.",
+        "durationMinutes": 720
+      },
+      {
+        "id": "cocer-huevos",
+        "phase": "Día 1 · Huevos marinados",
+        "title": "Cocer y enfriar los huevos",
+        "text": "Para una yema melosa, cuece huevos pasteurizados en cáscara en agua hirviendo durante 6 min y 30 s. Pásalos enseguida a agua con hielo. Con huevos sin pasteurizar, cocina hasta que la clara y la yema estén firmes."
+      },
+      {
+        "id": "adobo",
+        "phase": "Día 1 · Huevos marinados",
+        "title": "Mezclar el adobo",
+        "text": "Utiliza las cantidades del apartado de huevos. Mezcla dos partes de soja, una de mirin, una de sake y cuatro de agua. Añade cebolleta picada."
+      },
+      {
+        "id": "marinar",
+        "phase": "Día 1 · Huevos marinados",
+        "title": "Dejar los huevos sumergidos",
+        "text": "Pela los huevos ya fríos y mételos en el adobo. Usa un recipiente estrecho y coloca film alimentario en contacto con el líquido para mantenerlos cubiertos. Tapa y refrigera hasta el día siguiente."
+      },
+      {
+        "id": "tocino",
+        "phase": "Día 1 · Aceite aromático",
+        "title": "Fundir el tocino",
+        "text": "Corta el tocino en dados pequeños y ponlo con el aceite de girasol en un cazo a fuego medio-bajo. En unos 20–25 minutos soltará la grasa y empezará a dorarse. Mientras tanto, pica la cebolleta y el ajo."
+      },
+      {
+        "id": "infusion-aceite",
+        "phase": "Día 1 · Aceite aromático",
+        "title": "Perfumar la grasa",
+        "text": "Baja el fuego e incorpora con cuidado la cebolleta y el ajo. La grasa puede salpicar. Cocina unos 2 minutos, hasta que el ajo empiece a dorarse. Si se tuesta demasiado, amargará.",
+        "durationMinutes": 2
+      },
+      {
+        "id": "colar-aceite",
+        "phase": "Día 1 · Aceite aromático",
+        "title": "Colar el aceite",
+        "text": "Pasa la mezcla por un colador fino sobre un recipiente resistente al calor. Deja los sólidos aparte y refrigera el aceite una vez enfriado."
+      },
+      {
+        "id": "aromaticos",
+        "phase": "Día 1 · Terminar el caldo",
+        "title": "Hora 9 · añadir los aromáticos",
+        "text": "Al cumplirse nueve horas desde el hervor del caldo definitivo, añade la cebolleta y la cebolla en trozos, el jengibre pelado en rodajas y los dientes de ajo pelados. Mantén el hervor una hora más, hasta completar diez.",
+        "durationMinutes": 60
+      },
+      {
+        "id": "colar-caldo",
+        "phase": "Día 1 · Terminar el caldo",
+        "title": "Retirar los huesos y colar",
+        "text": "El caldo debe verse opaco y blanquecino. Saca primero los huesos grandes con la espumadera y cuela el líquido para retirar las verduras y las esquirlas. Pásalo a recipientes limpios."
+      },
+      {
+        "id": "enfriar",
+        "phase": "Día 1 · Terminar el caldo",
+        "title": "Enfriar con un baño de hielo",
+        "text": "Coloca los recipientes en un baño de agua y hielo, sin que entre agua en el caldo. Remueve con unas varillas para que pierda calor rápidamente."
+      },
+      {
+        "id": "emulsionar",
+        "phase": "Día 1 · Terminar el caldo",
+        "title": "Afinar la emulsión y refrigerar",
+        "text": "Si aún ves grasa separada, puedes pasar la batidora de mano con el cabezal sumergido para integrarla. El caldo quedará más uniforme y claro. Refrigera enseguida en recipientes poco profundos hasta mañana."
+      },
+      {
+        "id": "pesar-dashi",
+        "phase": "Día 2 · Shio tare",
+        "title": "Colar y pesar el dashi",
+        "text": "Cuela la infusión fría, escurre bien el bonito y pesa el líquido en un recipiente tarado. Calcula la sal con ese peso real, ya que el alga y el pescado habrán absorbido agua."
+      },
+      {
+        "id": "sal-tare",
+        "phase": "Día 2 · Shio tare",
+        "title": "Disolver la sal",
+        "text": "Divide entre cinco el peso del dashi en gramos. Por ejemplo, para 510 g de dashi usa 102 g de sal. Calienta suavemente y remueve hasta disolverla, sin que llegue a hervir."
+      },
+      {
+        "id": "vinagre",
+        "phase": "Día 2 · Shio tare",
+        "title": "Terminar el tare",
+        "text": "Apaga el fuego, añade el vinagre de arroz y mezcla. Este concentrado sazona el caldo al montar cada bol."
+      },
+      {
+        "id": "cortar-chashu",
+        "phase": "Día 2 · Montaje",
+        "title": "Cortar el chashu en frío",
+        "text": "Quita el hilo y corta una o dos lonchas finas por bol. La panceta fría mantiene mejor la forma. Retira los tallos de los shiitake reservados y lamina los sombreros."
+      },
+      {
+        "id": "guarnicion",
+        "phase": "Día 2 · Montaje",
+        "title": "Dejar los acompañamientos listos",
+        "text": "Escurre los huevos y pártelos a lo largo. Corta la cebolleta en aros finos sin aplastarla. Ten a mano el beni shoga, los shiitake y, si las usas, las setas oreja de madera preparadas y picadas."
       },
       {
         "id": "calentar-caldo",
-        "phase": "Montaje",
+        "phase": "Día 2 · Montaje",
         "title": "Calentar el caldo",
-        "text": "Calienta el caldo en un cazo a fuego medio."
+        "text": "Es normal que el caldo frío haya cuajado. Retira la grasa superficial que se desprenda fácilmente. Calienta 500 ml de caldo por bol en un cazo y remueve hasta que vuelva a estar líquido y bien caliente."
       },
       {
         "id": "templar-bol",
-        "phase": "Montaje",
-        "title": "Precalentar el bol",
-        "text": "Calienta en el microondas un bol apto parcialmente lleno de agua y vacíalo antes de montar."
-      },
-      {
-        "id": "noodles",
-        "phase": "Montaje",
-        "title": "Cocer los fideos",
-        "text": "Sigue las indicaciones del paquete y retíralos 30 segundos antes. Escúrrelos bien."
+        "phase": "Día 2 · Montaje",
+        "title": "Templar el bol",
+        "text": "Pon a hervir abundante agua para los fideos. Vierte un par de cucharones de esa agua en cada bol para que conserve el calor mientras terminas la guarnición."
       },
       {
         "id": "recalentar-chashu",
-        "phase": "Montaje",
-        "title": "Recalentar el chashu",
-        "text": "Corta una o dos rodajas y recaliéntalas en una sartén con un poco del líquido de cocción o con un soplete culinario."
+        "phase": "Día 2 · Montaje",
+        "title": "Dorar el chashu",
+        "text": "Recalienta las lonchas en una sartén con un poco de su jugo y dóralas ligeramente. También puedes darles un toque de soplete culinario."
+      },
+      {
+        "id": "noodles",
+        "phase": "Día 2 · Montaje",
+        "title": "Cocer los fideos al final",
+        "text": "Cuando todo esté listo, cuece los fideos en agua hirviendo. En el vídeo tardan 2 minutos. Guíate por el envase y sácalos 30 segundos antes si van a terminar de hacerse en el caldo. Sacude bien el colador para no diluir la sopa."
+      },
+      {
+        "id": "mezclar",
+        "phase": "Día 2 · Montaje",
+        "title": "Medir y mezclar por bol",
+        "text": "Vacía el agua de los boles. Pon en cada uno 50 ml de shio tare y 25 ml de aceite aromático. Vierte los 500 ml de caldo caliente y mezcla bien antes de añadir los fideos."
       },
       {
         "id": "montar",
-        "phase": "Montaje",
-        "title": "Montar y servir",
-        "text": "Por bol, añade 50 ml de tare, 25 ml de aceite y 500 ml de caldo. Alinea los fideos y termina con chashu, beni shoga, el huevo partido, setas oreja de madera y cebolleta. Sirve de inmediato."
+        "phase": "Día 2 · Montaje",
+        "title": "Alinear los fideos y servir",
+        "text": "Incorpora los fideos, levántalos con los palillos y déjalos caer juntos para alinearlos. Coloca el chashu, las setas y las dos mitades del huevo. Termina con cebolleta y beni shoga. Sirve de inmediato."
       }
     ],
     "tags": [
@@ -937,7 +1021,7 @@
       "shio tare"
     ],
     "subrecipeIds": [],
-    "sourceNote": "Receta de casa aportada para el grimorio. El montaje muestra el total para los boles seleccionados y la referencia por bol. Ajusta la sal del tare al peso real del dashi colado.",
+    "sourceNote": "Versión de casa basada en la ficha escrita y el vídeo. Las cantidades del montaje se suman para todos los boles seleccionados. Las notas indican la medida de un solo bol.",
     "ingredientDifficulty": "Avanzada",
     "servingUnit": "bol"
   },
