@@ -8,7 +8,7 @@ function introduction(catalog, recipe) {
     ? `<img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.title)}" class="recipe-photo">`
     : `<div class="recipe-photo-placeholder"><span>${escapeHtml(ingredientFor(catalog, recipe.ingredients[0]?.ingredientId)?.icon ?? '✦')}</span><small>ILUSTRACIÓN PENDIENTE</small></div>`;
   return `
-    <div class="page-running"><span>CODEX GASTRONOMICUS</span><span>CAP. ${escapeHtml(category.toLocaleUpperCase('es'))}</span></div>
+    <div class="page-running"><span>RECETAS DE CASA</span><span>CAP. ${escapeHtml(category.toLocaleUpperCase('es'))}</span></div>
     <p class="recipe-origin">✦ &nbsp; ${escapeHtml(recipe.origin)}</p>
     <h1>${escapeHtml(recipe.title)}</h1>
     <p class="recipe-story">${escapeHtml(recipe.story)}</p>
@@ -280,7 +280,7 @@ export function renderRecipeFolio(catalog, folio, root, { servingsByRecipe, comp
       ${recipeLeaf(catalog, first, 'left', left)}
       ${second ? recipeLeaf(catalog, second, 'right', right) : singleLeaf ? '' : `
         <section class="book-page right-page recipe-chapter-end">
-          <div class="page-running"><span>CODEX GASTRONOMICUS</span></div>
+          <div class="page-running"><span>RECETAS DE CASA</span></div>
           <a class="recipe-chapter-link" href="#ingredients"><span aria-hidden="true">❦</span> El herbario →</a>
         </section>`}
     </article>

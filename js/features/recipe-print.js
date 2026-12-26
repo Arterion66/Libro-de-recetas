@@ -42,7 +42,7 @@ export function createRecipePrinter(catalog, getCurrentRecipe) {
     sheet.innerHTML = `
       <article class="printed-recipe">
         <header class="printed-heading">
-          <p class="printed-label">${shopping ? 'Lista de la compra' : 'Codex Gastronomicus'}</p>
+          <p class="printed-label">${shopping ? 'Lista de la compra' : 'Recetas de casa'}</p>
           <h1>${escapeHtml(recipe.title)}</h1>
           <p>${escapeHtml(portion)}${shopping ? ' · Ingredientes pendientes' : ` · ${escapeHtml(recipe.origin)}`}</p>
           ${shopping ? '' : `<p>${escapeHtml(recipe.description)}</p>`}

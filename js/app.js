@@ -46,7 +46,7 @@ renderAlchemy(catalog);
 byId('mode-toggle').addEventListener('click', event => {
   const cooking = document.body.classList.toggle('kitchen-mode');
   event.currentTarget.setAttribute('aria-pressed', String(cooking));
-  byId('mode-label').textContent = cooking ? 'Modo cocina' : 'Modo grimorio';
+  byId('mode-label').textContent = cooking ? 'Modo cocina' : 'Modo lectura';
   resize();
 });
 
@@ -332,6 +332,8 @@ previous.addEventListener('click', () => navigate(-1));
 next.addEventListener('click', () => navigate(1));
 const interactive = 'a, button, input, label, summary, select, textarea, dialog[open], [contenteditable="true"]';
 
+document.querySelector('.cover-open').addEventListener('click', () => navigate(1));
+
 function readerBounds() {
   const board = current?.cover && viewFor(current).querySelector('.cover-board');
   return (board || main).getBoundingClientRect();
@@ -361,6 +363,10 @@ main.addEventListener('click', event => {
     return;
   }
   if (event.target.closest(interactive)) return;
+  if (event.target.closest('.front-cover .cover-board')) {
+    navigate(1);
+    return;
+  }
   const bounds = readerBounds();
   const direction = edgeDirection(event, bounds);
   if (direction) navigate(direction, event.clientY < bounds.top + bounds.height / 2);

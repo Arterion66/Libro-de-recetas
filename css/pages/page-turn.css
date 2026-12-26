@@ -57,7 +57,7 @@
 }
 
 .turn-reverse { background: #e9dcbf; }
-.turn-reverse.has-cover { background: #3c231a; }
+.turn-reverse.has-cover { background: #01261f; }
 .turn-reverse-content { transform-origin: 0 0; }
 .turn-reverse-content.is-single { opacity: .14; }
 .turn-light {

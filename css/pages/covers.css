@@ -1,70 +1,160 @@
+/* The board has the same dimensions on the desk and during a page turn. */
 .view.cover-view {
   overflow: visible;
   pointer-events: none;
 }
 
+/* Keep the desk behind the entire reader so only the wood goes out of focus. */
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: -6px;
+  z-index: -1;
+  background: linear-gradient(#140a0352, #0d070440), url("../../assets/images/mesa.png") center / 100% max(100%, 56.25vw);
+  filter: blur(clamp(1.5px, .14vw, 3px));
+  transition: filter .45s ease;
+  pointer-events: none;
+}
+.app-shell:has(#main[data-cover])::before { filter: none; }
+
 .cover-board {
+  --gold: #efc370;
+  --board-shading: inset 0 0 14px #000b, inset 0 0 3px 1px #e7c58266;
   position: absolute;
   inset: 0 25%;
-  display: grid;
-  place-items: center;
-  padding: clamp(20px, 5cqh, 50px) clamp(22px, 4cqw, 70px);
-  color: #ebcc91;
-  background:
-    linear-gradient(90deg, #1d100dd9, transparent 7%, #12090566 8%, transparent 11%, transparent 91%, #160b0980),
-    repeating-linear-gradient(3deg, #160b0912 0 1px, transparent 1px 5px),
-    radial-gradient(ellipse at 42% 34%, #70432b, #3c231a 68%, #2b1915);
-  border: 1px solid #896036;
-  border-radius: 3px 8px 8px 3px;
-  box-shadow: inset 0 0 22px #150b08ad, 4px 3px 0 #b5a078, 7px 4px 0 #4c2b1d, 0 14px 36px #100905aa;
+  container-type: size;
+  overflow: hidden;
+  color: #ffe8ac;
+  background: #01261f;
+  border: 1px solid #977b48;
+  border-radius: 4px 10px 10px 4px;
+  box-shadow: var(--board-shading), 2px 2px #151811, 5px 3px #baa578,
+    7px 4px #5a492b, 9px 5px #0e2921, 0 18px 34px #090603ce;
   pointer-events: auto;
+  user-select: none;
 }
 
+.front-cover .cover-board { cursor: pointer; }
 .back-cover .cover-board {
-  background:
-    linear-gradient(270deg, #1d100dd9, transparent 7%, #12090566 8%, transparent 11%, transparent 91%, #160b0980),
-    repeating-linear-gradient(3deg, #160b0912 0 1px, transparent 1px 5px),
-    radial-gradient(ellipse at 54% 37%, #63402c, #3c231a 67%, #2b1915);
-  border-radius: 8px 3px 3px 8px;
-  box-shadow: inset 0 0 22px #150b08ad, -4px 3px 0 #b5a078, -7px 4px 0 #4c2b1d, 0 14px 36px #100905aa;
+  border-radius: 10px 4px 4px 10px;
+  box-shadow: var(--board-shading), -2px 2px #151811, -5px 3px #baa578,
+    -7px 4px #5a492b, -9px 5px #0e2921, 0 18px 34px #090603ce;
 }
+
+/* The binding, gilt fillets and type scale with a single board, even in a snapshot. */
+.cover-board::before,
+.cover-board::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.cover-board::before {
+  inset: 0 auto 0 0;
+  width: 5.3%;
+  background: linear-gradient(90deg, #0009, #68816b40 17%, transparent 42%, #0006 75%, #0009 81%, #8a9e752b 87%, transparent);
+}
+.back-cover .cover-board::before { inset-inline: auto 0; transform: scaleX(-1); }
+.cover-board::after {
+  inset: 2.8cqmin 2.8cqmin 2.8cqmin 6.2cqw;
+  border: 1px solid #dcb064ad;
+  outline: 1px solid #c8a05b73;
+  outline-offset: -.7cqmin;
+}
+.back-cover .cover-board::after { inset-inline: 2.8cqmin 6.2cqw; }
 
 .cover-inlay {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(9px, 3cqh, 27px);
-  padding: 14px 8px;
-  border: 1px solid #ae844f;
-  outline: 1px solid #ae844f66;
-  outline-offset: -6px;
+  --plate: min(91cqw, 91cqh);
+  position: absolute;
+  inset: 0 0 0 3.4%;
+  display: grid;
+  place-items: center;
   text-align: center;
+  background:
+    repeating-linear-gradient(3deg, #a4baa00a 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 42% 34%, #05372d, #01251f 65%, #001d19);
 }
-
-.cover-seal {
-  width: clamp(52px, 14cqh, 122px);
+.cover-art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--plate);
   height: auto;
-  filter: drop-shadow(0 3px 8px #1f120c);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, black 2.5% 97.5%, transparent),
+    linear-gradient(transparent, black 5% 95%, transparent);
+  mask-composite: intersect;
 }
-
 .cover-title {
   margin: 0;
-  font: normal clamp(23px, min(5.2cqw, 8cqh), 72px)/.98 var(--serif);
-  text-shadow: 0 2px 2px #24130d;
+  font: normal calc(var(--plate) * .162)/.98 var(--serif);
+  color: #ffe9b7;
+  text-shadow: 0 2px 1px #00150f, 0 3px 8px #0003;
 }
+.front-cover .cover-title {
+  position: absolute;
+  top: calc(44cqh - var(--plate) * .40);
+}
+.front-cover .cover-title::before {
+  content: "";
+  display: block;
+  width: 1.68em;
+  height: .22em;
+  margin: 0 auto .06em;
+  background: url("../../assets/images/ramita.svg") center / contain no-repeat;
+}
+.cover-title em {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .28em;
+  color: var(--gold);
+  font-size: .64em;
+  line-height: 1.08;
+}
+.cover-title em::before,
+.cover-title em::after {
+  content: "";
+  width: .68em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.cover-title em::after { transform: rotate(180deg); }
 
-.cover-title em { display: block; font-size: .79em; }
-.back-cover .cover-title { font-size: clamp(21px, min(3.3cqw, 5cqh), 42px); }
-.cover-volume,
-.cover-caption {
-  margin: 0;
-  color: #e4c38b;
-  font: 10px var(--mono);
-  letter-spacing: .22em;
+.cover-open {
+  position: absolute;
+  bottom: 6.7%;
+  transform: translateY(50%);
+  display: flex;
+  gap: .75em;
+  align-items: center;
+  padding: .5em .4em;
+  border: 0;
+  background: transparent;
+  color: #f9d690;
+  font: 600 clamp(12px, 1.85cqmin, 18px)/1.2 var(--sans);
+  letter-spacing: .16em;
   text-transform: uppercase;
+  cursor: pointer;
+}
+.cover-open span {
+  font: 1.65em/.7 var(--serif);
+  transition: transform .2s ease;
+}
+.cover-open:is(:hover, :focus-visible) { color: #fff3cc; }
+.cover-open:is(:hover, :focus-visible) span { transform: translateX(4px); }
+.back-cover .cover-inlay { inset-inline: 0 3.4%; align-content: center; gap: 4cqmin; }
+.cover-seal { width: 18cqmin; height: auto; }
+.back-cover .cover-title { font-size: 7cqmin; font-style: italic; }
+
+@container (aspect-ratio < 3/4) {
+  .cover-art { top: 58%; }
+  .front-cover .cover-title { top: calc(29cqh - 17cqw); font-size: 17cqw; }
+  .cover-open { bottom: 10%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell::before, .cover-open span { transition: none; }
 }
 
 #main[data-cover] > .book-tabs,
@@ -76,7 +166,7 @@
 
 .turn-scene .front-cover .cover-board { inset-inline: 50% 0; }
 .turn-scene .back-cover .cover-board { inset-inline: 0 50%; }
-.turn-scene .cover-board { box-shadow: inset 0 0 22px #150b08ad; }
+.turn-scene .cover-board { box-shadow: var(--board-shading); }
 
 @media (min-width: 761px) {
   #main[data-cover] .reader-edge-prev { right: calc(75% + 9px); }
@@ -84,8 +174,7 @@
 }
 
 @media (max-width: 760px) {
+  .app-shell::before { background-size: cover; }
   .cover-board,
   .turn-scene .cover-view .cover-board { inset-inline: 0; }
-  .cover-title { font-size: clamp(30px, min(11cqw, 9cqh), 61px); }
-  .back-cover .cover-title { font-size: clamp(22px, 7cqw, 37px); }
 }

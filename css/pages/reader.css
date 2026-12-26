@@ -1,6 +1,6 @@
 /* One fixed open-book reader. Sections replace the spread instead of extending the document. */
 body{min-height:100dvh;overflow:hidden}
-.app-shell{height:100dvh;max-width:none;padding:12px clamp(36px,3vw,54px) 38px;display:grid;place-items:center}
+.app-shell{height:100dvh;max-width:none;padding:12px clamp(36px,16vw - 94px,10vw) 38px;display:grid;place-items:center}
 #main {
   --leaf-inset: clamp(27px, 3.4cqw, 60px);
   position: relative;

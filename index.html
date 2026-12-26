@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17110d">
-  <meta name="description" content="Codex Gastronomicus, un grimorio personal de cocina y descubrimiento.">
-  <title>Codex Gastronomicus — Grimorio culinario</title>
-  <link rel="icon" href="assets/images/sigil.svg" type="image/svg+xml">
+  <meta name="description" content="Recetas de casa, un recetario ilustrado con ingredientes, cantidades por ración y pasos para cocinar.">
+  <title>Recetas de casa</title>
+  <link rel="icon" href="./assets/images/favicon.png?v=2" type="image/png" sizes="64x64">
+  <link rel="icon" href="./favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -21,33 +22,31 @@
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Saltar al grimorio</a>
+  <a class="skip-link" href="#main">Saltar al recetario</a>
   <div class="app-shell">
     <main id="main" tabindex="-1" data-cover="front">
       <section class="view cover-view front-cover active" id="view-cover" aria-labelledby="cover-title">
         <div class="cover-board">
           <div class="cover-inlay">
-            <p class="cover-volume">Libro primero</p>
-            <img class="cover-seal" src="assets/images/sigil.svg" width="100" height="100" alt="">
-            <h1 class="cover-title" id="cover-title">Codex <em>Gastronomicus</em></h1>
-            <p class="cover-caption">Recetario de casa</p>
+            <img class="cover-art" src="assets/images/portada.png" alt="" fetchpriority="high" draggable="false">
+            <h1 class="cover-title" id="cover-title">Recetas <em>de casa</em></h1>
+            <button type="button" class="cover-open">Abrir el libro <span aria-hidden="true">→</span></button>
           </div>
         </div>
       </section>
       <section class="view" id="view-home" aria-labelledby="page-title">
         <div class="intro-line"><span class="eyebrow">ARCHIVO DE COCINA · VOL. I</span><span class="rule"></span><span class="folio">ÍNDICE GENERAL</span></div>
-        <article class="index-book" aria-label="Índice del Codex Gastronomicus">
+        <article class="index-book" aria-label="Índice de Recetas de casa">
           <section class="index-page index-frontispiece">
-            <div class="index-page-running"><span>LIBRO PRIMERO</span><span>✦</span></div>
-            <div class="frontispiece-art" aria-hidden="true"><span class="frontispiece-ring">✦</span><i></i><b>CG</b><i></i></div>
-            <p class="frontispiece-kicker">UN RECETARIO DE CASA</p>
-            <h1 id="page-title">Codex<br><em>Gastronomicus</em></h1>
-            <p class="frontispiece-copy">Un libro vivo de platos, pruebas y pequeñas expediciones alrededor del fuego.</p>
+            <div class="index-page-running"><span>RECETAS DE CASA</span><span>✦</span></div>
+            <div class="frontispiece-art" aria-hidden="true"><i></i><img src="assets/images/sigil.svg" width="96" height="96" alt=""><i></i></div>
+            <h1 id="page-title">Recetas<br><em>de casa</em></h1>
+            <p class="frontispiece-copy">Los platos que repetimos, los que estamos aprendiendo y los que queremos probar.</p>
             <div class="frontispiece-bottom"><span>ABIERTO PARA CONSULTA</span><span>EDICIÓN LOCAL · I</span></div>
             <span class="index-page-number">— i —</span>
           </section>
           <section class="index-page index-contents">
-            <div class="index-page-running"><span>CONTENIDO DEL VOLUMEN</span><span class="index-controls"><button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="false"><span class="mode-orb"></span><span id="mode-label">Modo grimorio</span></button><span>FOLIO 001</span></span></div>
+            <div class="index-page-running"><span>CONTENIDO DEL VOLUMEN</span><span class="index-controls"><button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="false"><span class="mode-orb"></span><span id="mode-label">Modo lectura</span></button><span>FOLIO 001</span></span></div>
             <p class="index-kicker">EL ÍNDICE</p>
             <h2 id="index-title">Capítulos &amp; <em>hallazgos</em></h2>
             <p class="index-intro">Elige una entrada. La página se abrirá en el capítulo correspondiente.</p>
@@ -84,13 +83,13 @@
         <div class="cover-board">
           <div class="cover-inlay">
             <img class="cover-seal" src="assets/images/sigil.svg" width="100" height="100" alt="">
-            <h1 class="cover-title" id="back-cover-title">Fin del primer libro</h1>
+            <h1 class="cover-title" id="back-cover-title">Buen provecho</h1>
           </div>
         </div>
       </section>
       <div class="page-turn" id="page-turn" aria-hidden="true" inert hidden></div>
-      <nav class="book-tabs" aria-label="Marcadores del grimorio">
-        <a href="#home" data-nav="home" class="book-tab active" aria-label="Índice del grimorio" title="Índice"><span>✦</span><b>Índice</b></a>
+      <nav class="book-tabs" aria-label="Marcadores del recetario">
+        <a href="#home" data-nav="home" class="book-tab active" aria-label="Índice del recetario" title="Índice"><span>✦</span><b>Índice</b></a>
         <a href="#library" data-nav="library" class="book-tab" aria-label="Recetario" title="Recetario"><span>♨</span><b>Recetario</b></a>
         <a href="#ingredients" data-nav="ingredients" class="book-tab" aria-label="Herbario de ingredientes" title="Herbario"><span>❧</span><b>Herbario</b></a>
         <a href="#laboratory" data-nav="laboratory" class="book-tab" aria-label="Laboratorio de alquimia" title="Alquimia"><span>⚗</span><b>Alquimia</b></a>
